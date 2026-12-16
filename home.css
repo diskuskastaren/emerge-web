@@ -9,7 +9,7 @@
 :root {
   --gutter: clamp(1.25rem, 5vw, 6rem);
   --night: #0b0e14;
-  --ember: url("assets/Ember.jpg");
+  --ember: url("assets/Ember-39450087.jpg");
   --haze: url("assets/Haze.jpg");
   --rose: url("assets/Rose.jpg");
   color-scheme: dark;
