@@ -6,7 +6,7 @@
 body[data-now=about]::before{background-image:linear-gradient(rgba(10,13,15,.82),rgba(11,11,11,.78) 50%,var(--bg) 96%),url(img/bg.jpg)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* The first screen: the headline to the left, the story to the right, on the same top line */
-.why{display:grid;grid-template-columns:1fr 1.08fr;gap:36px clamp(44px,7vw,116px);align-items:start;padding-block:clamp(120px,21svh,196px) clamp(56px,7vw,100px)}.lede{display:grid;gap:22px}.lede h1{font-size:clamp(40px,5.2vw,72px);line-height:1.02;letter-spacing:-.04em;font-weight:600;max-width:6.2em;text-wrap:balance}.lede .lead{max-width:22em;font-size:clamp(18px,1.5vw,21px);line-height:1.45;color:#f1f2f3}
+.why{display:grid;grid-template-columns:1fr 1.08fr;gap:36px clamp(44px,7vw,116px);align-items:start;padding-block:clamp(120px,21svh,196px) clamp(56px,7vw,100px)}.lede{container-type:inline-size;display:grid;gap:22px}.lede h1{font-size:min(62px,10.3cqi);line-height:1.02;letter-spacing:-.04em;font-weight:600;white-space:nowrap}.lede .lead{max-width:22em;font-size:clamp(18px,1.5vw,21px);line-height:1.45;color:#f1f2f3}
 .shape h2{font-size:clamp(27px,2.7vw,38px);line-height:1.1;letter-spacing:-.028em;text-wrap:balance}.tale{display:grid;gap:15px;max-width:35em;font-size:17.5px;line-height:1.58;padding-top:clamp(0px,.7vw,11px)}.tale p{color:#e8eaeb}.tale .first{color:var(--ink);font-size:clamp(19px,1.55vw,21.5px);line-height:1.45}.tale .job{color:var(--ink);font-size:25px;line-height:1.18;letter-spacing:-.025em;margin-top:18px;text-wrap:balance}
 /* One line wherever there is room for it */
 @media(min-width:560px){.tale{container-type:inline-size}.tale .job{font-size:min(30px,4.9cqi);white-space:nowrap}}
