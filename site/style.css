@@ -246,3 +246,12 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:14px 40px;padding:26
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main:not([hidden]){flex:1 0 auto;width:100%;min-width:0}footer{flex:none}
 main[data-page=download]:not([hidden]){display:flex;flex-direction:column}.dl.mid{flex:1 0 auto}.dl.mid>:first-child{margin-top:auto}.dl.mid .acts{margin-bottom:14px}.dl.mid .fan{flex:1 0 auto;max-height:460px;margin-top:auto}
 @media(max-width:900px){.dl.mid .fan{max-height:400px}}
+
+/* Ninety days in the app: what starts over and what stays, and the days you can choose */
+.big span{color:var(--dim)}.sums{display:flex;gap:26px;margin:0}.sums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.sums dt{font-size:13.5px;color:var(--dim)}.sums dd{margin:0;font-size:24px;font-weight:600;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums;transition:color .4s}.sums .zero dd{color:#ff8a7f}
+.event,.event.now{min-height:118px}.rest.on .go{animation-duration:4.2s}
+.run .mst{height:54px}.run .mst button{width:26px;font-size:13px;gap:5px}.run .mst button:first-child,.run .mst button:nth-child(2){transform:translateX(-50%)}.run .mst button:first-child{display:grid}.run .mk{width:22px;height:22px}.run .mk svg{width:14px;height:14px}
+.run .back.on .mk{background:rgba(255,107,94,.2);box-shadow:inset 0 0 0 1.5px #ff6b5e}.run .back .mk svg{opacity:1;stroke:rgba(237,239,240,.6);stroke-width:2}.run .back.on .mk svg{stroke:#ff8a7f}
+.run .fine{margin:14px 0 0;font-size:13px;color:var(--dim);opacity:.85}
+@media(max-width:1140px){.run .mst button:nth-child(2){display:none}}
+@media(max-width:600px){.run .mst button:nth-child(4){display:none}.sums{gap:20px}.sums dt{font-size:12.5px}.event,.event.now{min-height:138px}.run .mk{width:20px;height:20px}}

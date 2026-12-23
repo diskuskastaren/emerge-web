@@ -9,7 +9,7 @@ window.FAQ = [
     ['Is emerge a treatment?', 'No. emerge is a self-help tool for building new habits at your own pace. It is not therapy, medical care or emergency help, and it cannot replace support from a professional.'] ] },
   { t: 'Days and progress', q: [
     ['What happens to my progress after a relapse?', 'A relapse starts a new streak. The milestones you have reached stay, your history keeps every entry, and your Total days carry on from where they were.'],
-    ['How are my days counted?', 'Your streak is the time since you started, or since your last relapse. A day with a peek is not counted, but your streak continues the next day.'],
+    ['How are my days counted?', 'Your streak is the time since you started, or since your last relapse. A day is complete at midnight, and that is when a new milestone is added. A day with a peek is not counted, but your streak continues the next day.'],
     ['What is Emerging Balance?', 'A score from 0 to 100 that starts at 50. Logged relapses and peeks lower it. Daily Reflection, relapse-free days, habits and activities raise it. It reflects only what you log and is not a clinical measure.'] ] },
   { t: 'Privacy and data', q: [
     ['Where is my data stored?', 'What you enter in emerge is stored on your iPhone and left out of iCloud and computer backups. If you join Emergers, what you post there is stored on our server in the EU.'],

@@ -7,42 +7,50 @@ onRoll('*', () => { document.body.style.setProperty('--navbg', ramp(scrollY, 10,
 onRoll('about', () => { if (!calm) $('#ridge').style.transform = `translateY(${-travel($('.wide')) * 21}%)`; });
 
 // Every live phone. The made-up person had a relapse on day 15 and is on day 48, as in the app's own screens.
-const growth = $$('[data-page=features] [data-live=home]').map(Live), others = $$('[data-live]:empty').map(Live), at = d => journey(d + 16, [15]);
+const growth = $$('[data-page=features] [data-live=home]').map(Live), runs = $$('.duo [data-live]').map(Live), others = $$('[data-live]:empty').map(Live), at = d => journey(d + 16, [15]);
 others.forEach(f => f(at(32)));
 
-// Choosing a number of days
-// The days when something bigger happens for the made-up person: milestones, the 30-day evaluations of the growth stage, and a new zone in Emerging Balance.
+// Ninety days in the app: a new user's first 90 days with one relapse, on day 19. Every number follows from the app's rules.
+const BACK = 19, PLAN = [[1, 2, 1, 0, 2, 1, 1], [1, 2, 1, 1, 2, 0, 1], [1, 2, 0, 1, 0, 2, 2], [3, 3, 3, 3, 2, 3, 2], [3, 3, 2, 3, 2, 2, 2], [2, 1, 1, 0, 1, 0, 1], [0, 0, 1, 0, 0, 1, 0], [1, 2, 3, 2, 3, 2, 3], [3, 1, 3, 2, 0, 1, 0], [0, 1, 0, 0, 0, 0, 1], [0, 1, 2, 3, 2, 3, 2], [3, 3, 4, 2, 3, 3, 3], [2, 3, 2, 3, 2, 3, 3]];
+const trip = window.TRIP = d => journey(d + 1, [BACK], PLAN);
+// The days when something happens: milestones (a number is the milestone), evaluations of the growth stage, the balance, and other parts of the app. The last value is the view on the Progress phone.
 const EVENTS = [
-  [1, 'm', 'The first milestone', 'The day counts at midnight, and the first milestone is added to your collection.'],
-  [3, 'm', 'Three days', 'The second milestone. The next one comes after a whole week.'],
-  [7, 'm', 'A whole week', 'Seven days in a row. The milestone stays in your collection, even after a relapse.'],
-  [14, 'm', 'Two weeks', 'The dots on Home show the last 30 days, so the relapse before this streak is still there.'],
-  [15, 2, 'New Growth Stage: Strengthening', 'One relapse was logged in the first 30 days, so the stage goes up from Rising. A relapse now lowers the balance a little more.'],
-  [17, 'b', 'Emerging Balance passes 80', 'The balance is now in the highest zone, Rapidly Emerging. Habits, reflections and relapse-free days have raised it.'],
-  [30, 'm', 'A full month', 'Thirty days in a row. From here the milestones come every 30 days.'],
-  [45, 3, 'New Growth Stage: Master', 'No relapses were logged in the last 30 days. It\'s the highest of four stages, and a relapse lowers the balance most here.'],
-  [60, 'm', 'Two months', 'Sixty days in a row, twice as long as the last milestone. The next one is at 90 days.'],
-  [75, 3, 'Still Master', 'A third evaluation without a logged relapse. The stage is kept, and a new 30-day period begins.'],
-  [90, 'm', 'Ninety days', 'Every milestone up to 90 is in the collection. After this there is a new one every 30 days.']];
-const eventArt = ([d, k]) => k === 'm' ? `<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="none" stroke="#f6efe7" stroke-opacity=".18" stroke-width="3"/><circle cx="28" cy="28" r="25" fill="none" stroke="#f2d7b0" stroke-width="3" stroke-linecap="round" pathLength="90" stroke-dasharray="${d} 90" transform="rotate(-90 28 28)"/><text x="28" y="35" text-anchor="middle" font-size="20" font-weight="600" fill="#f6efe7">${d}</text></svg>` : k === 'b' ? '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M4 23h38" stroke="#5edb6a" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="23" r="8" fill="#f5ebdd" stroke="#17110d" stroke-width="3"/></svg>'
+  [1, 'm1', 'Your first milestone', 'Every journey starts somewhere. Complete your first porn-free day and unlock your first milestone.'],
+  [3, 'm3', 'Building momentum', 'Three consecutive porn-free days. Keep building your routine as you work towards your first week.'],
+  [7, 'm7', 'One week stronger', 'Seven days porn-free. Your achievements are yours to keep, even if you experience a setback.'],
+  [14, 'm14', 'Two weeks of consistency', 'Fourteen days porn-free. The colored markers on your dashboard give you a clear picture of your last 30 days.'],
+  [BACK, 'back', 'A setback isn\'t a reset', 'Your streak starts over, but your milestones, achievements and previous porn-free days remain. You\'re building on everything you\'ve learned.'],
+  [23, 'journal', 'Learning from the setback', 'Write down what led up to the relapse in your journal. Next time, you\'ll recognize the pattern sooner.'],
+  [27, 'b', 'You\'ve entered the green zone', 'Your Emerging Balance has reached 80. Your daily habits, reflections and porn-free days are all contributing to your progress.', 1],
+  [30, 2, 'Growth Stage unlocked: Strengthening', 'Your Growth Stage reflects your behavior over the past 30 days. Greater consistency has moved you from Rising to Strengthening.'],
+  [40, 'people', 'You\'re not doing this alone', 'Emergers is a community of people working towards the same goal. Read how others handle a hard day, or share what has helped you.'],
+  [49, 'm30', '30 days stronger', 'A full month of consistency. Look back at your habits, recognize patterns and discover what\'s working for you.', 1],
+  [60, 3, 'Growth Stage unlocked: Master', 'You\'ve reached the highest Growth Stage after a full 30-day period without a relapse. Now it\'s about maintaining that consistency.'],
+  [70, 3, 'Maintaining your progress', 'You\'ve maintained your highest Growth Stage and continued building on your progress.'],
+  [79, 'm60', 'Two months of progress', 'Sixty days porn-free. Explore how your habits, triggers and Emerging Balance have changed since you started.', 1],
+  [90, 'end', '90 days. A stronger you.', '89 porn-free days, one setback and a streak of 71 days. Take a moment to appreciate how far you\'ve come. Your journey continues beyond day 90.']];
+const LINE = { back: '<path d="M10 24a14 14 0 1 0 4.4-10.2M10 8v7h7"/>', journal: '<path d="M13 8h20a2 2 0 0 1 2 2v28H15a4 4 0 0 1-4-4V10a2 2 0 0 1 2-2zM11 34a4 4 0 0 1 4-4h20M18 16h10M18 22h7"/>', people: '<circle cx="17" cy="17" r="6"/><circle cx="32" cy="19" r="4.6"/><path d="M6 37c0-7 5-11 11-11s11 4 11 11M31 28c6 0 9 3.6 9 9"/>' };
+const eventArt = ([, k]) => /^m\d|end/.test(k) ? (n => `<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="none" stroke="#f6efe7" stroke-opacity=".18" stroke-width="3"/><circle cx="28" cy="28" r="25" fill="none" stroke="#f2d7b0" stroke-width="3" stroke-linecap="round" pathLength="90" stroke-dasharray="${n} 90" transform="rotate(-90 28 28)"/><text x="28" y="35" text-anchor="middle" font-size="20" font-weight="600" fill="#f6efe7">${n}</text></svg>`)(k === 'end' ? 90 : k.slice(1))
+  : LINE[k] ? `<svg viewBox="0 0 46 46" aria-hidden="true" fill="none" stroke="${k === 'back' ? '#ff6b5e' : '#dfdcd5'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${LINE[k]}</svg>` : k === 'b' ? '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M4 23h38" stroke="#5edb6a" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="23" r="8" fill="#f5ebdd" stroke="#17110d" stroke-width="3"/></svg>'
   : `<svg viewBox="0 0 48 46" aria-hidden="true">${[0, 1, 2, 3].map(i => i === k ? `<circle cx="${6 + i * 11 + (i === k ? 1.5 : i > k ? 3 : 0)}" cy="23" r="5" fill="none" stroke="#dfdcd5" stroke-width="1.8"/><circle cx="${6 + i * 11 + (i === k ? 1.5 : i > k ? 3 : 0)}" cy="23" r="2.4" fill="#dfdcd5"/>` : `<circle cx="${6 + i * 11 + (i === k ? 1.5 : i > k ? 3 : 0)}" cy="23" r="3" fill="${i < k ? '#c2b9aa' : 'none'}" stroke="#a1998c" stroke-width="1.2"/>`).join('')}</svg>`;
 let told = null; const tell = d => { const box = $('#event'); if (!box) return; const e = EVENTS.findLast(x => x[0] <= d); box.classList.toggle('now', e[0] === d); if (e === told) return; told = e;
   box.innerHTML = `<div><b>${e[2]}</b><p>${e[3]}</p></div><div class="when"><span>Day ${e[0]}</span>${eventArt(e)}</div>`; if (!calm) animate(box.children, { opacity: [0, 1], y: [8, 0] }, { duration: .4, ease: EASE }); };
-const day = $('#day'), left = d => { const n = MILESTONES.find(m => m > d) - d; return `${n} ${n === 1 ? 'day' : 'days'} to the next milestone.`; };
-let shown = 0; const show = d => { d = Math.round(d); if (d === shown) return; shown = d; const s = at(d); others.forEach(f => f(s)); day.value = d; day.parentNode.style.setProperty('--p', (d - 1) / 89); $('#dn').textContent = d; $('#du').textContent = d === 1 ? 'day' : 'days';
-  tell(d); const t = left(d); if ($('#note').textContent !== t) $('#note').textContent = t;
-  $$('#shelf li, .mst button').forEach(e => e.classList.toggle('on', +e.dataset.day <= d)); };
+const day = $('#day'), tour = $$('.duo .ph');
+let shown = 0; const show = d => { d = Math.round(d); if (d === shown) return; shown = d; const s = trip(d), put = (q, v) => { const e = $(q); if (e.textContent !== `${v}`) e.textContent = v; }; runs.forEach(f => f(s)); day.value = d; day.setAttribute('aria-valuetext', `Day ${d}, streak ${s.streak}`); day.parentNode.style.setProperty('--p', (d - 1) / 89);
+  put('#dn', d); put('#s-streak', s.streak); put('#s-total', s.total); put('#s-kept', s.kept.length); $('#s-streak').parentNode.classList.toggle('zero', !s.streak);
+  tell(d); $$('.mst button').forEach(e => e.classList.toggle('on', +e.dataset.day <= d)); },
+  // When a day is reached by playing or by a button, the Progress phone turns to the view the text is about
+  settle = d => { const e = EVENTS.find(x => x[0] === d); if (e) tour[1]?.dispatchEvent(new CustomEvent('flip', { detail: e[4] || 0, bubbles: true })); };
 if (day) {
-  if ($('#shelf')) $('#shelf').innerHTML = [1, 3, 7, 14, 30, 60, 90].map(d => `<li data-day="${d}"><img src="/site/img/i/milestone-${d === 1 ? '1-day' : d + '-days'}.webp" alt="" width="68" height="68">${d} ${d === 1 ? 'day' : 'days'}</li>`).join('');
   let run = null; const label = $('#play span'), // While the playback rests at an event, a ring fills beside the button and says which day comes next
     rest = to => { const el = $('#rest'); if (!el) return; el.classList.toggle('on', !!to); day.parentNode.classList.toggle('rest-on', !!to); if (to) $('span', el).textContent = `Continues to day ${to}`; },
     stop = () => { run?.stop(); run = null; rest(0); if (label) { label.textContent = 'Play 90 days'; $('#play path').setAttribute('d', 'M7 4.5v15l12-7.5z'); } };
   day.addEventListener('input', () => { stop(); show(+day.value); });
-  $$('.mst button').forEach(b => b.addEventListener('click', () => { stop(); const to = +b.dataset.day; if (calm) return show(to); run = animate(+day.value, to, { duration: .9, ease: EASE, onUpdate: show, onComplete: () => run = null }); }));
-  $('#play')?.addEventListener('click', () => { if (run) return stop(); const from = +day.value >= 90 ? 1 : +day.value; label.textContent = 'Pause'; $('#play path').setAttribute('d', 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'); if (calm) { show(90); return stop(); }
+  $$('.mst button').forEach(b => b.addEventListener('click', () => { stop(); const to = +b.dataset.day; if (calm) return show(to), settle(to); run = animate(+day.value, to, { duration: .9, ease: EASE, onUpdate: show, onComplete: () => { run = null; show(to); settle(to); } }); }));
+  $('#play')?.addEventListener('click', () => { if (run) return stop(); const from = +day.value >= 90 ? 1 : +day.value; label.textContent = 'Pause'; $('#play path').setAttribute('d', 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'); if (calm) { show(90); settle(90); return stop(); }
     // Plays from one event to the next and rests there long enough to read it
-    const leg = d => { rest(0); if (d >= 90) return stop(); const to = EVENTS.find(e => e[0] > d)[0]; run = animate(d, to, { duration: (to - d) * .13, ease: 'linear', onUpdate: show, onComplete: () => { show(to); if (to >= 90) return stop(); rest(EVENTS.find(e => e[0] > to)[0]); const t = setTimeout(() => leg(to), 2600); run = { stop: () => clearTimeout(t) }; } }); }; leg(from); });
-  show(32);
+    const leg = d => { rest(0); if (d >= 90) return stop(); const to = EVENTS.find(e => e[0] > d)[0]; run = animate(d, to, { duration: (to - d) * .13, ease: 'linear', onUpdate: show, onComplete: () => { show(to); settle(to); if (to >= 90) return stop(); rest(EVENTS.find(e => e[0] > to)[0]); const t = setTimeout(() => leg(to), 4200); run = { stop: () => clearTimeout(t) }; } }); }; leg(from); });
+  show(1);
 }
 
 // Version 1: a box under the phones brings its phone forward
