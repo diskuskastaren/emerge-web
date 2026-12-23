@@ -103,7 +103,7 @@ window.glide = (box, items, pill) => { let at = null; const put = (el, soft = tr
    myemerge.app uses the real list; every other address uses the test database. */
 const LISTS = {
   test: ['https://nhankwzaxjfgkgeaxdkq.supabase.co', 'sb_publishable_yao5NfZwRWQeGJDBm8FE7w__FHa-Vp9'],
-  live: null
+  live: ['https://jhhknquwwjhtcmkrocfi.supabase.co', 'sb_publishable_Rf1e7PVLVOpr46ST4QkE3w_9eL1RHfb']
 };
 let tellBox = null;
 function notifyMe() {
@@ -126,7 +126,6 @@ function notifyMe() {
       if (!/^[^\s@<>",;:]{1,64}@[^\s@<>",;:]+\.[^\s@<>",;:.]{2,}$/.test(email)) { say('Check the address. It should look like name@example.com.'); input.setAttribute('aria-invalid', 'true'); return input.focus(); }
       if (!window.REAL) return say('This is the design preview, so nothing was saved.');
       const list = LISTS[/(^|\.)myemerge\.app$/.test(location.hostname) ? 'live' : 'test'], sorry = "That didn't work, so your address wasn't saved. Try again in a while, or write to support@myemerge.app.";
-      if (!list) return say(sorry);
       say(''); send.disabled = true; send.textContent = 'Saving';
       try {
         const r = await fetch(list[0] + '/rest/v1/android_waitlist', { method: 'POST', headers: { apikey: list[1], 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ email }), referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(12000) });
