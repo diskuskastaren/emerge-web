@@ -1,7 +1,7 @@
 :root{--bg:#0c0b0a;--top:#151719;--ink:#fff;--dim:#d2d3d3;--line:rgba(237,239,240,.13);--ember:#f2d7b0;--pad:max(clamp(20px,4.6vw,72px),calc((100vw - 1296px)/2));--card:rgba(20,24,26,.82);color-scheme:dark}
 /* The app's own background photo, blurred as in the app and darkened. The first screen of Home and Download shows more of it. */
 html{background:var(--bg)}body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(rgba(10,13,15,.62),rgba(11,11,11,.78) 50%,var(--bg)),url(img/bg.jpg) 50% 62%/cover}
-body[data-now=home]::before,body[data-now=about]::before,body[data-now=download]::before{background-image:linear-gradient(rgba(10,13,15,.7),rgba(11,11,11,.56) 50%,var(--bg) 96%),url(img/bg.jpg)}
+body[data-now=home]::before,body[data-now=download]::before{background-image:linear-gradient(rgba(10,13,15,.7),rgba(11,11,11,.56) 50%,var(--bg) 96%),url(img/bg.jpg)}
 body{color:var(--ink);font-size:16px}
 #rays{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 h1,h2{letter-spacing:-.026em;line-height:1.1}h1{font-size:clamp(30px,3vw,44px)}h2{font-size:clamp(24px,2.2vw,32px)}h3{font-size:18px;letter-spacing:-.012em;line-height:1.3}

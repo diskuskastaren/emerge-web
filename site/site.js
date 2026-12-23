@@ -1,6 +1,6 @@
 { const { animate } = Motion, small = () => innerWidth < 900;
 let rays = null; try { rays = ParticleRays($('#rays'), { color: '#b9b4ab', particleColor: '#f2d7b0', intensity: .7, rayCount: 11, introDuration: window.REAL && document.body.querySelector('[data-page=home]') === null ? .8 : 2.2, particleCount: small() ? 6000 : 13000, spread: small() ? 1.4 : 1.7, length: 1.12 }); } catch { }
-const light = v => rays?.set({ intensity: .8 * v * (small() ? .62 : 1) }), rest = { home: .72, features: .34, about: .5, compare: .3, support: .3, download: .95, blog: .4 };
+const light = v => rays?.set({ intensity: .8 * v * (small() ? .62 : 1) }), rest = { home: .72, features: .34, about: .26, compare: .3, support: .3, download: .95, blog: .4 };
 // The light belongs to the first screen of a page. It fades as you scroll past and stays gone further down.
 onRoll('*', () => { document.body.style.setProperty('--navbg', ramp(scrollY, 10, 120));
   $('#rays').style.opacity = ramp(innerHeight * 1.1 - scrollY * 1.3, 0, innerHeight * .8).toFixed(3); });
