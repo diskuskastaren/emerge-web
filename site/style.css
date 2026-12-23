@@ -223,3 +223,7 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:14px 40px;padding:26
 @media(min-width:700px) and (max-width:1359px){.bounce{padding-inline:var(--pad);scroll-padding-inline:var(--pad)}.bc{scroll-snap-align:start}}
 @media(max-width:900px){.stories{padding-block:44px 50px}.stc{flex-direction:column;gap:14px;margin-top:12px}}
 .keep dd a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;border-radius:3px}
+/* Smoked glass on the Home cards: only the edge and the colour behind it show */
+.cards .card{position:relative;isolation:isolate;border-radius:24px;background:linear-gradient(165deg,rgba(12,16,18,.42),rgba(9,11,12,.66));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:0 24px 60px -24px #000c}
+.cards .card::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.16);transition:box-shadow .3s}.cards .card:hover::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.26)}
+@media(prefers-reduced-transparency:reduce){.cards .card{background:#171b1d;-webkit-backdrop-filter:none;backdrop-filter:none}}
