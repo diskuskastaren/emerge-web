@@ -60,7 +60,7 @@ const home = {
     const bx = 94.4 + bar(s.balance) * 711.2; k.balk.style.transform = `translateX(${bx}px)`; k.baln.textContent = s.balance; k.baln.setAttribute('x', Math.min(bx, 800));
     k.stage.innerHTML = stageDots(s.stage, 1199); k.stagen.textContent = STAGES[s.stage];
     const n = ticked(s.streak), on = (e, v) => e.classList.toggle('on', v); on(k.morning, n > 0); on(k.evening, n > 1); on(k.seg1, n > 0); on(k.seg2, n > 1); k.count3.textContent = `${n} of 3`;
-    const hi = n > 1 ? 'evening' : 'morning'; if (k.hello.dataset.hi !== hi) { k.hello.dataset.hi = hi; k.hello.innerHTML = `Good ${hi}, <tspan font-weight="500">Alex.</tspan>`; }
+    const hi = n > 1 ? 'evening' : 'morning'; if (k.hello.dataset.hi !== hi) { k.hello.dataset.hi = hi; k.hello.textContent = `Good ${hi}.`; }
   }
 };
 const progress = {
