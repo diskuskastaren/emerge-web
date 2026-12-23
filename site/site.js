@@ -51,8 +51,9 @@ $$('.caps li').forEach(li => { const p = { progress: '.p-l', home: '.p-c', emerg
 // Version 2: one tab in front at a time
 const seg = $('.seg'); let segMark = () => { };
 if (seg) { const order = ['progress', 'home', 'emergers'], phones = [...$('.hero .trio3').children], bs = order.map(k => $(`[data-tab=${k}]`, seg)), put = glide(seg, bs, $('.pill', seg)), abouts = $$('.about-tab'); let on = 1;
-  const pick = i => { on = i; bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); put(bs[i]); abouts.forEach((a, k) => a.classList.toggle('on', k === i)); phones.forEach((p, k) => { p.classList.remove('p-l', 'p-c', 'p-r'); p.classList.add(['p-c', 'p-r', 'p-l'][(k - i + 3) % 3]); }); };
-  bs.forEach((b, i) => b.addEventListener('click', () => pick(i))); phones.forEach((p, i) => p.addEventListener('click', () => pick(i))); segMark = () => put(bs[on], false); }
+  const pick = i => { on = i; bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); put(bs[i]); abouts.forEach((a, k) => a.classList.toggle('on', k % 3 === i)); phones.forEach((p, k) => { p.classList.remove('p-l', 'p-c', 'p-r'); p.classList.add(['p-c', 'p-r', 'p-l'][(k - i + 3) % 3]); }); };
+  bs.forEach((b, i) => b.addEventListener('click', () => pick(i))); phones.forEach((p, i) => p.addEventListener('click', () => pick(i))); segMark = () => put(bs[on], false);
+  const more = $('#details'); more.onclick = () => { const open = more.getAttribute('aria-expanded') !== 'true'; more.setAttribute('aria-expanded', open); more.firstElementChild.textContent = open ? 'Hide details' : 'Show details'; }; }
 
 // Buttons beside a phone that switch between its two views, in step with the switch on the phone itself
 $$('[data-views]').forEach(box => { const ph = $(box.dataset.views), bs = $$('[data-view]', box), ns = $$('[data-note]', box); bs.forEach((b, i) => b.addEventListener('click', () => ph.dispatchEvent(new CustomEvent('flip', { detail: i, bubbles: true }))));

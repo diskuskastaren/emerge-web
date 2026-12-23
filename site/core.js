@@ -72,6 +72,7 @@ window.Site = ({ pages = {}, swap, titles = {} }) => {
   document.addEventListener('click', e => { if (window.REAL && now === 'download' && e.target.closest('a[data-store]')) { e.preventDefault(); return note(SOON); } const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); if (a.closest('[data-page=download]') && a.hasAttribute('data-store')) note(SOON); else go(); } });
   $('.burger')?.addEventListener('click', e => { const on = document.body.classList.toggle('menu'); e.currentTarget.setAttribute('aria-expanded', on); if (on && !calm) animate('.links a', { opacity: [0, 1], y: [24, 0] }, { duration: .6, delay: stagger(.05), ease: EASE }); });
   addEventListener('keydown', e => { if (e.key === 'Escape') { document.body.classList.remove('menu'); $('.burger')?.setAttribute('aria-expanded', 'false'); } });
+  $$('[data-tell]').forEach(a => a.addEventListener('click', () => note('Send the e-mail that opens. If nothing opens, write to support@myemerge.app.')));
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); note('Address copied.'); } catch { note(b.dataset.copy); } }));
   if (!calm) press('.store, .btn', b => { animate(b, { scale: .97 }, { duration: .12 }); return () => animate(b, { scale: 1 }, { type: 'spring', stiffness: 420, damping: 22 }); });
   go(true);

@@ -110,12 +110,12 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:14px 40px;padding:26
 .view{position:absolute;inset:0}.view:nth-child(2){opacity:0;transition:opacity .35s}.two .view:nth-child(2){opacity:1}.view img:nth-child(n){opacity:1}
 .flip{position:absolute;top:18.5%;height:9.5%;left:4%;width:46%;cursor:pointer;z-index:2}.flip+.flip{left:50%}.p-l .flip,.p-r .flip{display:none}
 /* What each tab is */
-.abouts{display:grid;max-width:640px;margin:16px auto 0}.about-tab{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s}.about-tab.on{visibility:visible;opacity:1}.about-tab>p{text-align:center;font-size:15.5px;color:var(--ink);margin-bottom:12px}
+.abouts{display:grid;max-width:640px;margin:16px auto 0}.about-tab{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s}.about-tab.on{visibility:visible;opacity:1}.about-tab>p{text-align:center;font-size:15.5px;color:var(--ink)}
 .pts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}.pts>*{border-radius:14px;padding:11px 14px 13px;background:rgba(19,20,21,.8);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:1.42;color:#d2d4d6;align-content:start;display:grid;gap:2px;transition:background .2s,box-shadow .2s}.pts b{font-weight:600;font-size:14.5px;color:var(--ink)}
 .pts button:hover{background:rgba(39,42,45,.85)}.pts button[aria-pressed=true]{background:rgba(48,52,56,.9);box-shadow:inset 0 0 0 1.5px rgba(242,215,176,.62)}
 .v2 .trio3{--c:clamp(196px,calc((100svh - 372px)*.468),min(272px,24vw))}
 .two-v{display:grid;gap:12px}.notes{display:grid}.notes p{grid-area:1/1;visibility:hidden}.notes p.on{visibility:visible}
-@media(max-width:1140px){.v2 .trio3,.v2 .h2v .hl{--c:min(236px,23vw)}}
+@media(max-width:1140px){.v2 .trio3,.v2 .h2v{--c:min(236px,23vw)}}
 @media(max-width:900px){.v2 .trio3{--c:min(224px,54vw)}.v2 .links{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-radius:0}.menu.v2 .links,.menu .v2 .links{background:var(--bg);padding:100px var(--pad)}.v2 .links a{font-size:23px;padding:9px 0}.pts{grid-auto-flow:row}.about-tab{text-align:left}}
 .lv .tick{opacity:0;transition:opacity .35s}.lv .tick.on{opacity:1}
 .pair button[aria-pressed=true]{background:var(--ink)!important;color:#101112}.hero.h2v{padding-top:92px}
@@ -174,10 +174,26 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:14px 40px;padding:26
 
 /* Hero: the way on to Features under the cards */
 .next{text-align:center;margin-top:18px;line-height:1.3}.h2v .acts{grid-template-columns:max-content}
-@media(min-width:1141px){.v2 .trio3,.v2 .h2v .hl{--c:clamp(190px,calc((100svh - 414px)*.468),min(272px,24vw))}}
+@media(min-width:1141px){.v2 .trio3,.v2 .h2v{--c:clamp(190px,calc((100svh - 414px)*.468),min(272px,24vw))}}
 @media(max-width:900px){.h2v .acts{grid-template-columns:min(100%,272px)}.next{margin-top:22px}}
 /* On the real site each page has its own address. The browser fades between them. */
 @view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 /* The text and the phones on Home sit together in the middle, with the text level with the phones */
-@media(min-width:901px){.h2v{grid-template-columns:max-content minmax(0,640px);justify-content:center;align-items:start;align-content:center;gap:clamp(24px,5vw,84px)}.h2v .hl{height:calc(var(--c)*2.1);align-content:center}.h2v .hl .lead{max-width:22em}}
+@media(min-width:901px){.h2v{grid-template-columns:max-content minmax(0,640px);justify-content:center;align-items:start;align-content:start;gap:clamp(24px,5vw,84px)}.h2v .hl{height:calc(var(--c)*2.1);align-content:center}.h2v .hl .lead{max-width:22em}}
 @media(min-width:901px) and (max-width:1140px){.h2v .hl .lead{max-width:19em}}
+/* The boxes about each tab stay folded until asked for. The hero is placed for the folded state, so nothing above moves when they open. */
+@media(min-width:901px){.hero.h2v{padding-top:max(92px,calc((100svh - var(--c)*2.1 - 176px)/2 + 24px))}}
+.next{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap}#details{display:inline-flex}#details span{display:inline-flex;align-items:center;gap:8px}#details span::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .3s}#details[aria-expanded=true] span::after{transform:translateY(2px) rotate(225deg)}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s .45s}.fold>.abouts{min-height:0;overflow:hidden;width:100%;margin-top:0}.fold .pts{padding:18px 1px 1px}
+.next:has([aria-expanded=true])+.fold{grid-template-rows:1fr;visibility:visible;opacity:1;transition-delay:0s}
+@media(prefers-reduced-motion:reduce){.fold,#details span::after{transition:none}}
+.hero.h2v h1{font-size:clamp(36px,3.6vw,54px)}.h2v .acts .tell,.mid .acts .tell{grid-area:auto;font-size:14.5px;justify-self:center;margin-top:2px}
+/* Switches look like the app's own: one rounded track with a sand coloured choice that slides */
+:root{--sand:#f7f3e3;--track:rgba(118,128,138,.26)}
+.stages.pair,.stages.stage4{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:3px;background:var(--track);border-radius:99px}.stages.stage4{border-radius:23px}
+.stages.pair::before{content:"";position:absolute;inset:3px 50% 3px 3px;border-radius:99px;background:var(--sand);transition:translate .35s cubic-bezier(.22,1,.36,1)}.stages.pair:has(button:nth-child(2)[aria-pressed=true])::before{translate:100%}
+.stages.pair button,.stages.stage4 button{position:relative;border-radius:99px;padding:8px 10px;text-align:center;font-size:14px;font-weight:500;line-height:1.35;background:none!important;color:#e6e7e8;box-shadow:none;transition:color .25s,background .25s}
+.stages.pair button:hover,.stages.stage4 button:hover{color:#fff}.stages.pair button[aria-pressed=true],.stages.stage4 button[aria-pressed=true]{color:#24221f;font-weight:600}.stages.stage4 button[aria-pressed=true]{background:var(--sand)!important}
+.stages.pair button:focus-visible,.stages.stage4 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.seg{background:rgba(38,43,48,.86)}.seg .pill{background:var(--sand)}.seg button[aria-pressed=true]{color:#24221f}
+@media(prefers-reduced-motion:reduce){.stages.pair::before{transition:none}}
