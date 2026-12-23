@@ -1,0 +1,106 @@
+{ const { animate } = Motion, small = () => innerWidth < 900;
+let rays = null; try { rays = ParticleRays($('#rays'), { color: '#ff9a63', particleColor: '#ffc79a', intensity: .7, rayCount: 11, introDuration: 2.2, particleCount: small() ? 6000 : 13000, spread: small() ? 1.4 : 1.7, length: 1.12 }); } catch { }
+const light = v => rays?.set({ intensity: v * (small() ? .62 : 1) }), rest = { home: .72, features: .34, about: .5, support: .3, download: .95 };
+// The light belongs to the first and last screen of a page. In between, the page is still and dark.
+onRoll('*', () => { document.body.style.setProperty('--navbg', ramp(scrollY, 10, 120)); const left = document.documentElement.scrollHeight - scrollY - innerHeight;
+  $('#rays').style.opacity = Math.max(ramp(innerHeight * 1.1 - scrollY * 1.3, 0, innerHeight * .8), .6 * (1 - ramp(left, 60, innerHeight * .45))).toFixed(3); });
+onRoll('about', () => { if (!calm) $('#ridge').style.transform = `translateY(${-travel($('.wide')) * 21}%)`; });
+
+// Every live phone. The made-up person had a relapse on day 15 and is on day 48, as in the app's own screens.
+const growth = $$('[data-page=features] [data-live=home]').map(Live), others = $$('[data-live]:empty').map(Live), at = d => journey(d + 16, [15]);
+others.forEach(f => f(at(32)));
+
+// Choosing a number of days
+// The days when something bigger happens for the made-up person: milestones, the 30-day evaluations of the growth stage, and a new zone in Emerging Balance.
+const EVENTS = [
+  [1, 'm', 'The first milestone', 'The day counts at midnight, and the first milestone is added to your collection.'],
+  [3, 'm', 'Three days', 'The second milestone. The next one comes after a whole week.'],
+  [7, 'm', 'A whole week', 'Seven days in a row. The milestone stays in your collection, even after a relapse.'],
+  [14, 'm', 'Two weeks', 'The dots on Home show the last 30 days, so the relapse before this streak is still there.'],
+  [15, 2, 'New Growth Stage: Strengthening', 'One relapse was logged in the first 30 days, so the stage goes up from Rising. A relapse now lowers the balance a little more.'],
+  [17, 'b', 'Emerging Balance passes 80', 'The balance is now in the highest zone, Rapidly Emerging. Habits, reflections and relapse-free days have raised it.'],
+  [30, 'm', 'A full month', 'Thirty days in a row. From here the milestones come every 30 days.'],
+  [45, 3, 'New Growth Stage: Master', 'No relapses were logged in the last 30 days. It\'s the highest of four stages, and a relapse lowers the balance most here.'],
+  [60, 'm', 'Two months', 'Sixty days in a row, twice as long as the last milestone. The next one is at 90 days.'],
+  [75, 3, 'Still Master', 'A third evaluation without a logged relapse. The stage is kept, and a new 30-day period begins.'],
+  [90, 'm', 'Ninety days', 'Every milestone up to 90 is in the collection. After this there is a new one every 30 days.']];
+const eventArt = ([d, k]) => k === 'm' ? `<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="none" stroke="#f6efe7" stroke-opacity=".18" stroke-width="3"/><circle cx="28" cy="28" r="25" fill="none" stroke="#ff8f55" stroke-width="3" stroke-linecap="round" pathLength="90" stroke-dasharray="${d} 90" transform="rotate(-90 28 28)"/><text x="28" y="35" text-anchor="middle" font-size="20" font-weight="600" fill="#f6efe7">${d}</text></svg>` : k === 'b' ? '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M4 23h38" stroke="#5edb6a" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="23" r="8" fill="#f5ebdd" stroke="#17110d" stroke-width="3"/></svg>'
+  : `<svg viewBox="0 0 48 46" aria-hidden="true">${[0, 1, 2, 3].map(i => i === k ? `<circle cx="${6 + i * 11 + (i === k ? 1.5 : i > k ? 3 : 0)}" cy="23" r="5" fill="none" stroke="#dfdcd5" stroke-width="1.8"/><circle cx="${6 + i * 11 + (i === k ? 1.5 : i > k ? 3 : 0)}" cy="23" r="2.4" fill="#dfdcd5"/>` : `<circle cx="${6 + i * 11 + (i === k ? 1.5 : i > k ? 3 : 0)}" cy="23" r="3" fill="${i < k ? '#c2b9aa' : 'none'}" stroke="#a1998c" stroke-width="1.2"/>`).join('')}</svg>`;
+let told = null; const tell = d => { const box = $('#event'); if (!box) return; const e = EVENTS.findLast(x => x[0] <= d); box.classList.toggle('now', e[0] === d); if (e === told) return; told = e;
+  box.innerHTML = `<div><b>${e[2]}</b><p>${e[3]}</p></div><div class="when"><span>Day ${e[0]}</span>${eventArt(e)}</div>`; if (!calm) animate(box.children, { opacity: [0, 1], y: [8, 0] }, { duration: .4, ease: EASE }); };
+const day = $('#day'), left = d => { const n = MILESTONES.find(m => m > d) - d; return `${n} ${n === 1 ? 'day' : 'days'} to the next milestone.`; };
+let shown = 0; const show = d => { d = Math.round(d); if (d === shown) return; shown = d; const s = at(d); others.forEach(f => f(s)); day.value = d; day.parentNode.style.setProperty('--p', (d - 1) / 89); $('#dn').textContent = d; $('#du').textContent = d === 1 ? 'day' : 'days';
+  tell(d); const t = left(d); if ($('#note').textContent !== t) $('#note').textContent = t;
+  $$('#shelf li, .mst button').forEach(e => e.classList.toggle('on', +e.dataset.day <= d)); };
+if (day) {
+  if ($('#shelf')) $('#shelf').innerHTML = [1, 3, 7, 14, 30, 60, 90].map(d => `<li data-day="${d}"><img src="site/img/i/milestone-${d === 1 ? '1-day' : d + '-days'}.webp" alt="" width="68" height="68">${d} ${d === 1 ? 'day' : 'days'}</li>`).join('');
+  let run = null; const label = $('#play span'), // While the playback rests at an event, a ring fills beside the button and says which day comes next
+    rest = to => { const el = $('#rest'); if (!el) return; el.classList.toggle('on', !!to); day.parentNode.classList.toggle('rest-on', !!to); if (to) $('span', el).textContent = `Continues to day ${to}`; },
+    stop = () => { run?.stop(); run = null; rest(0); if (label) { label.textContent = 'Play 90 days'; $('#play path').setAttribute('d', 'M7 4.5v15l12-7.5z'); } };
+  day.addEventListener('input', () => { stop(); show(+day.value); });
+  $$('.mst button').forEach(b => b.addEventListener('click', () => { stop(); const to = +b.dataset.day; if (calm) return show(to); run = animate(+day.value, to, { duration: .9, ease: EASE, onUpdate: show, onComplete: () => run = null }); }));
+  $('#play')?.addEventListener('click', () => { if (run) return stop(); const from = +day.value >= 90 ? 1 : +day.value; label.textContent = 'Pause'; $('#play path').setAttribute('d', 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'); if (calm) { show(90); return stop(); }
+    // Plays from one event to the next and rests there long enough to read it
+    const leg = d => { rest(0); if (d >= 90) return stop(); const to = EVENTS.find(e => e[0] > d)[0]; run = animate(d, to, { duration: (to - d) * .13, ease: 'linear', onUpdate: show, onComplete: () => { show(to); if (to >= 90) return stop(); rest(EVENTS.find(e => e[0] > to)[0]); const t = setTimeout(() => leg(to), 2600); run = { stop: () => clearTimeout(t) }; } }); }; leg(from); });
+  show(32);
+}
+
+// Version 1: a box under the phones brings its phone forward
+$$('.caps li').forEach(li => { const p = { progress: '.p-l', home: '.p-c', emergers: '.p-r' }[li.dataset.tab], el = $('.hero ' + p); li.addEventListener('pointerenter', () => el.style.filter = 'brightness(1.08)'); li.addEventListener('pointerleave', () => el.style.filter = ''); });
+
+// Version 2: one tab in front at a time
+const seg = $('.seg'); let segMark = () => { };
+if (seg) { const order = ['progress', 'home', 'emergers'], phones = [...$('.hero .trio3').children], bs = order.map(k => $(`[data-tab=${k}]`, seg)), put = glide(seg, bs, $('.pill', seg)), abouts = $$('.about-tab'); let on = 1;
+  const pick = i => { on = i; bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); put(bs[i]); abouts.forEach((a, k) => a.classList.toggle('on', k === i)); phones.forEach((p, k) => { p.classList.remove('p-l', 'p-c', 'p-r'); p.classList.add(['p-c', 'p-r', 'p-l'][(k - i + 3) % 3]); }); };
+  bs.forEach((b, i) => b.addEventListener('click', () => pick(i))); phones.forEach((p, i) => p.addEventListener('click', () => pick(i))); segMark = () => put(bs[on], false); }
+
+// Buttons beside a phone that switch between its two views, in step with the switch on the phone itself
+$$('[data-views]').forEach(box => { const ph = $(box.dataset.views), bs = $$('[data-view]', box), ns = $$('[data-note]', box); bs.forEach((b, i) => b.addEventListener('click', () => ph.dispatchEvent(new CustomEvent('flip', { detail: i, bubbles: true }))));
+  ph.addEventListener('flip', e => { bs.forEach((b, i) => b.setAttribute('aria-pressed', i === e.detail)); ns.forEach((n, i) => n.classList.toggle('on', i === e.detail)); }); });
+
+// Version 3: points that explain the screens
+const spots = $$('.spot'); if (spots.length) { const shut = x => spots.forEach(s => { if (s !== x) { s.setAttribute('aria-expanded', 'false'); s.nextElementSibling.hidden = true; } });
+  spots.forEach(s => { const pop = s.nextElementSibling, open = v => { shut(s); s.setAttribute('aria-expanded', v); if (v === pop.hidden) { pop.hidden = !v; if (v && !calm) animate(pop, { opacity: [0, 1], scale: [.96, 1] }, { duration: .28, ease: EASE }); } };
+    s.addEventListener('pointerenter', e => e.pointerType === 'mouse' && open(true)); s.addEventListener('pointerleave', e => e.pointerType === 'mouse' && document.activeElement !== s && open(false)); s.addEventListener('click', () => open(s.getAttribute('aria-expanded') !== 'true' || document.activeElement === s && matchMedia('(hover:hover)').matches)); s.addEventListener('blur', () => open(false)); });
+  addEventListener('keydown', e => e.key === 'Escape' && shut()); }
+const grid = $('#grid'); if (grid) { let today = 48, rel = new Set([15]);
+  grid.innerHTML = Array.from({ length: 90 }, (_, i) => `<button data-d="${i + 1}" tabindex="-1">${i + 1}</button>`).join(''); const bs = $$('button', grid);
+  const draw = () => { const s = journey(today, [...rel]); others.forEach(f => f(s));
+    bs.forEach((b, i) => { const d = i + 1, r = rel.has(d) && d < today; b.className = (d < today ? r ? 'r' : 'c' : '') + (d === today ? ' t' : ''); b.tabIndex = d === today ? 0 : -1; b.setAttribute('aria-label', `Day ${d}${d === today ? ', chosen' : r ? ', relapse' : ''}`); });
+    const y = today - 1, has = rel.has(y); $('#rel').textContent = today === 1 ? 'Choose a later day' : has ? `Remove the relapse on day ${y}` : `Add a relapse on day ${y}`; $('#rel').disabled = today === 1;
+    const n = (v, u = 'day') => `${v} ${u}${v === 1 ? '' : 's'}`; $('#s1').textContent = n(s.streak); $('#s2').textContent = `${s.total} of ${s.done}`; $('#s3').textContent = `${s.balance} of 100`; $('#s4').textContent = STAGES[s.stage];
+    $('#s5').innerHTML = s.kept.length ? s.kept.sort((a, b) => a - b).map(m => `<img src="site/img/i/milestone-${m === 1 ? '1-day' : m + '-days'}.webp" alt="${n(m)}" title="${n(m)}">`).join('') : 'None yet'; };
+  const go = (d, f) => { today = clamp(d, 1, 90); draw(); f && bs[today - 1].focus(); }; let down = false;
+  grid.addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) { down = true; e.target.releasePointerCapture?.(e.pointerId); go(+b.dataset.d); } }); grid.addEventListener('pointermove', e => { if (!down) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#grid button'); if (b && +b.dataset.d !== today) go(+b.dataset.d); }); addEventListener('pointerup', () => down = false); addEventListener('pointercancel', () => down = false);
+  grid.addEventListener('click', e => { const b = e.target.closest('button'); b && +b.dataset.d !== today && go(+b.dataset.d); });
+  grid.addEventListener('keydown', e => { const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length, by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key]; if (by) { e.preventDefault(); go(today + by, true); } });
+  $('#rel').addEventListener('click', () => { const y = today - 1; rel.has(y) ? rel.delete(y) : rel.add(y); draw(); }); $('#reset').addEventListener('click', () => { today = 48; rel = new Set([15]); draw(); }); draw(); }
+
+// Features: the four growth stages in a live phone
+const needs = [['15 or more relapses', 4], ['7 to 14 relapses', 6], ['1 to 6 relapses', 8], ['No relapses', 10]].map(([n, p], i) => `<ul class="pt"><li><b>${n}</b> in 30 days</li><li>A relapse lowers your balance by <b>${p}</b> points</li><li>${i === 3 ? 'This is the highest stage' : 'Fewer relapses take you to the next stage'}</li></ul>`);
+const stage = i => { growth.forEach(f => f({ ...at(32), stage: i })); $$('.stage4 button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('.stagenote').innerHTML = needs[i]; };
+$('.stage4').innerHTML = STAGES.map(s => `<button>${s}</button>`).join(''); $$('.stage4 button').forEach((b, i) => b.addEventListener('click', () => stage(i))); stage(2);
+const items = $$('.si'); if (items.length) { const pick = i => { items.forEach((x, k) => { x.classList.toggle('on', k === i); $('button', x).setAttribute('aria-expanded', k === i); }); $$('.sp').forEach((x, k) => x.classList.toggle('on', k === i)); }; items.forEach((x, i) => $('h2 button', x).addEventListener('click', () => { pick(i); if (small()) setTimeout(() => x.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }), 520); }));
+  const byHash = () => { const i = items.findIndex(x => '#' + x.id === location.hash); if (i >= 0) pick(i); }; addEventListener('hashchange', byHash); byHash(); }
+const strip = $('#strip'); let stripMark = () => { }; if (strip) { const rows = $$('.row', strip), bs = $$('#tabs button'), put = glide($('#tabs'), bs, $('#tabs .pill')); let on = -1;
+  const go = i => { const r = rows[clamp(i, 0, rows.length - 1)]; strip.scrollTo({ left: r.offsetLeft - (strip.clientWidth - r.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); };
+  const see = () => { const mid = strip.scrollLeft + strip.clientWidth / 2, i = rows.reduce((a, r, k) => Math.abs(r.offsetLeft + r.offsetWidth / 2 - mid) < Math.abs(rows[a].offsetLeft + rows[a].offsetWidth / 2 - mid) ? k : a, 0); if (i === on || !strip.clientWidth) return; on = i; rows.forEach((r, k) => r.classList.toggle('on', k === i)); bs.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); put(bs[i]); $('#where').textContent = `${i + 1} of ${rows.length}`; $('#prev').disabled = !i; $('#next').disabled = i === rows.length - 1; const box = $('#tabs'); box.scrollTo({ left: bs[i].offsetLeft - 20, behavior: 'smooth' }); };
+  strip.addEventListener('scroll', see, { passive: true }); bs.forEach((b, i) => b.addEventListener('click', () => go(i))); $('#prev').onclick = () => go(on - 1); $('#next').onclick = () => go(on + 1); rows.forEach((r, i) => r.addEventListener('click', () => i !== on && go(i)));
+  strip.addEventListener('keydown', e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by && e.target === strip) { e.preventDefault(); go(on + by); } }); stripMark = () => { on = -1; see(); }; }
+
+const links = $$('.links a'), nav = glide($('.links'), links, $('.links .pill'));
+const mark = () => { const l = links.find(a => a.hasAttribute('aria-current')); $('.links .pill').style.opacity = l ? 1 : 0; l && nav(l); };
+links.forEach(a => a.addEventListener('pointerenter', () => { $('.links .pill').style.opacity = 1; nav(a); })); $('.links').addEventListener('pointerleave', mark);
+const fan = $$('.fan .ph'), enter = n => { light(rest[n] ?? .5); requestAnimationFrame(() => { mark(); n === 'home' && segMark(); n === 'features' && stripMark(); }); };
+// On a phone the three phones of version 3 are swiped, starting with Home
+const centre = () => { const r = $('.row3'); if (r) r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2; };
+Site({ titles: { about: 'About Us', features: 'Features', support: 'Support', download: 'Download' },
+  pages: {
+    home: () => { enter('home'); centre(); if (calm) return; const c = $$('.hero .trio3, .hero .row3 .pw'); c.forEach((e, i) => animate(e, { opacity: [0, 1], y: [60, 0] }, { duration: 1.2, delay: .1 + i * .09, ease: EASE }).then(() => e.style.transform = '')); },
+    download: () => { if (!calm) { animate(fan[1], { opacity: [0, 1], y: [70, 0] }, { duration: 1.1, ease: EASE }); [0, 2].forEach(i => { animate(fan[i], { opacity: [0, 1], transform: ['translateX(0%) scale(.8) rotate(0deg)', small() ? `translateX(${i ? 46 : -46}%) scale(.82) rotate(${i ? 5 : -5}deg)` : `translateX(${i ? 62 : -62}%) scale(.84) rotate(${i ? 5 : -5}deg)`] }, { duration: 1.2, delay: .2, ease: EASE }).then(() => fan[i].style.transform = ''); }); } }
+  },
+  // Between pages the light dips and comes back
+  swap: async (open, name) => { const m = $('[data-page]:not([hidden])'); await animate([m, $('.end')], { opacity: 0 }, { duration: .22 }); const n = open(); m.style.opacity = ''; enter(name); await animate([n, $('.end')], { opacity: [0, 1] }, { duration: .5 }); n.style.opacity = ''; }
+});
+document.fonts?.ready.then(() => { mark(); segMark(); stripMark(); });
+}
