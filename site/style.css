@@ -242,3 +242,7 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:14px 40px;padding:26
 .card p{max-width:26em}
 @media(min-width:901px){.cards{grid-template-rows:auto 316px}.cards .card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:24px;height:auto;justify-items:center;align-items:start}}
 @media(max-width:900px){.cards .card{height:400px}}
+/* On a screen taller than the page the footer stays at the bottom, and Download fills the space so the phones still meet it */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main:not([hidden]){flex:1 0 auto;width:100%;min-width:0}footer{flex:none}
+main[data-page=download]:not([hidden]){display:flex;flex-direction:column}.dl.mid{flex:1 0 auto}.dl.mid>:first-child{margin-top:auto}.dl.mid .acts{margin-bottom:14px}.dl.mid .fan{flex:1 0 auto;max-height:460px;margin-top:auto}
+@media(max-width:900px){.dl.mid .fan{max-height:400px}}
