@@ -4,7 +4,6 @@ const light = v => rays?.set({ intensity: .8 * v * (small() ? .62 : 1) }), rest 
 // The light belongs to the first screen of a page. It fades as you scroll past and stays gone further down.
 onRoll('*', () => { document.body.style.setProperty('--navbg', ramp(scrollY, 10, 120));
   $('#rays').style.opacity = ramp(innerHeight * 1.1 - scrollY * 1.3, 0, innerHeight * .8).toFixed(3); });
-onRoll('about', () => { if (!calm) $('#ridge').style.transform = `translateY(${-travel($('.wide')) * 21}%)`; });
 
 // Every live phone. The made-up person had a relapse on day 15 and is on day 48, as in the app's own screens.
 const growth = $$('#f-growth [data-live=home]').map(Live), runs = $$('.duo [data-live]').map(Live), others = $$('[data-live]:empty').map(Live), at = d => journey(d + 16, [15]);
