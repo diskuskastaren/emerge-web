@@ -168,3 +168,9 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:14px 40px;padding:26
 .ph-s{filter:saturate(1.34) contrast(1.05) brightness(1.08)}.trio3 .p-l,.trio3 .p-r{filter:brightness(.96)}
 .words dd{color:#dccfc3}
 .hero .lead{text-wrap:balance}
+
+/* Hero: a small badge above the headline, and the way on to Features under the cards */
+.badge{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 11px;border-radius:99px;font-size:13.5px;font-weight:500;line-height:1.3;color:#ffd9c2;background:rgba(74,40,26,.5);box-shadow:inset 0 0 0 1px rgba(255,180,135,.38)}.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#ffb487;box-shadow:0 0 10px 1px #ff8f55}.h2v .badge{margin-bottom:-4px}
+.next{text-align:center;margin-top:18px;line-height:1.3}.h2v .acts{grid-template-columns:max-content}
+@media(min-width:1141px){.v2 .trio3{--c:clamp(190px,calc((100svh - 414px)*.468),min(272px,24vw))}}
+@media(max-width:900px){.h2v .acts{grid-template-columns:min(100%,272px)}.next{margin-top:22px}}
