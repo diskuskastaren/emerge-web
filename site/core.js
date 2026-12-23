@@ -27,7 +27,7 @@ window.splitWords = el => {
 const scrollers = [];
 window.onRoll = (page, fn) => scrollers.push([page, fn]); // runs fn while that page is showing and the window scrolls
 window.Site = ({ pages = {}, swap, titles = {} }) => {
-  const { animate, inView, stagger, press } = Motion, seen = new Set(), names = ['home', 'about', 'features', 'support', 'download'];
+  const { animate, inView, stagger, press } = Motion, seen = new Set(), names = $$('[data-page]').map(p => p.dataset.page);
   let now = null;
   $$('[data-store]').forEach(a => { a.href = '#download'; a.classList.add('store'); a.innerHTML = `${APPLE}<span>${a.dataset.store || 'Download on the App Store'}</span>`; });
   fillPhones();
@@ -50,8 +50,8 @@ window.Site = ({ pages = {}, swap, titles = {} }) => {
   const open = (name, spot) => {
     $$('[data-page]').forEach(p => p.hidden = p.dataset.page !== name);
     now = name; document.body.dataset.now = name; document.title = (titles[name] ? titles[name] + ' - ' : '') + 'emerge';
-    $$('nav a[href^="#"], footer a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    const root = $(`[data-page=${name}]`);
+    $$('nav a[href^="#"], footer a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + ($(`[data-page=${name}]`).dataset.under || name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    const root = $(`[data-page="${name}"]`);
     scrollTo({ top: 0, behavior: 'instant' });
     if (!seen.has(name)) { seen.add(name); arm(root); pages[name]?.(root); }
     if (spot) spot.scrollIntoView({ behavior: 'instant' });

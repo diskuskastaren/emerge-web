@@ -1,6 +1,6 @@
 { const { animate } = Motion, small = () => innerWidth < 900;
 let rays = null; try { rays = ParticleRays($('#rays'), { color: '#ff9a63', particleColor: '#ffc79a', intensity: .7, rayCount: 11, introDuration: 2.2, particleCount: small() ? 6000 : 13000, spread: small() ? 1.4 : 1.7, length: 1.12 }); } catch { }
-const light = v => rays?.set({ intensity: v * (small() ? .62 : 1) }), rest = { home: .72, features: .34, about: .5, support: .3, download: .95 };
+const light = v => rays?.set({ intensity: v * (small() ? .62 : 1) }), rest = { home: .72, features: .34, about: .5, support: .3, download: .95, blog: .4 };
 // The light belongs to the first and last screen of a page. In between, the page is still and dark.
 onRoll('*', () => { document.body.style.setProperty('--navbg', ramp(scrollY, 10, 120)); const left = document.documentElement.scrollHeight - scrollY - innerHeight;
   $('#rays').style.opacity = Math.max(ramp(innerHeight * 1.1 - scrollY * 1.3, 0, innerHeight * .8), .6 * (1 - ramp(left, 60, innerHeight * .45))).toFixed(3); });
@@ -91,10 +91,10 @@ const strip = $('#strip'); let stripMark = () => { }; if (strip) { const rows = 
 const links = $$('.links a'), nav = glide($('.links'), links, $('.links .pill'));
 const mark = () => { const l = links.find(a => a.hasAttribute('aria-current')); $('.links .pill').style.opacity = l ? 1 : 0; l && nav(l); };
 links.forEach(a => a.addEventListener('pointerenter', () => { $('.links .pill').style.opacity = 1; nav(a); })); $('.links').addEventListener('pointerleave', mark);
-const fan = $$('.fan .ph'), enter = n => { light(rest[n] ?? .5); requestAnimationFrame(() => { mark(); n === 'home' && segMark(); n === 'features' && stripMark(); }); };
+const fan = $$('.fan .ph'), enter = n => { light(rest[n] ?? .1); requestAnimationFrame(() => { mark(); n === 'home' && segMark(); n === 'features' && stripMark(); }); };
 // On a phone the three phones of version 3 are swiped, starting with Home
 const centre = () => { const r = $('.row3'); if (r) r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2; };
-Site({ titles: { about: 'About Us', features: 'Features', support: 'Support', download: 'Download' },
+Site({ titles: { ...Object.fromEntries($$('[data-title]').map(p => [p.dataset.page, p.dataset.title])), about: 'About Us', features: 'Features', blog: 'Blog', support: 'Support', download: 'Download' },
   pages: {
     home: () => { enter('home'); centre(); if (calm) return; const c = $$('.hero .trio3, .hero .row3 .pw'); c.forEach((e, i) => animate(e, { opacity: [0, 1], y: [60, 0] }, { duration: 1.2, delay: .1 + i * .09, ease: EASE }).then(() => e.style.transform = '')); },
     download: () => { if (!calm) { animate(fan[1], { opacity: [0, 1], y: [70, 0] }, { duration: 1.1, ease: EASE }); [0, 2].forEach(i => { animate(fan[i], { opacity: [0, 1], transform: ['translateX(0%) scale(.8) rotate(0deg)', small() ? `translateX(${i ? 46 : -46}%) scale(.82) rotate(${i ? 5 : -5}deg)` : `translateX(${i ? 62 : -62}%) scale(.84) rotate(${i ? 5 : -5}deg)`] }, { duration: 1.2, delay: .2, ease: EASE }).then(() => fan[i].style.transform = ''); }); } }
