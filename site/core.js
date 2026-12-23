@@ -15,7 +15,7 @@ window.travel = el => { const r = el.getBoundingClientRect(); return clamp((inne
 window.pinned = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
 
 // App screens. <div class="ph" data-s="habits" data-alt="..."> becomes an iPhone showing the real screenshot.
-window.shot = (s, alt = '') => `<img src="site/img/s/${s}.webp" alt="${alt}" width="900" height="1957" decoding="async" draggable="false">`;
+window.shot = (s, alt = '') => `<img src="/site/img/s/${s}.webp" alt="${alt}" width="900" height="1957" decoding="async" draggable="false">`;
 window.fillPhones = (root = document) => $$('.ph[data-s]:empty', root).forEach(p => { p.innerHTML = `<div class="ph-s">${p.dataset.s.split(' ').map((s, i) => shot(s, i ? '' : p.dataset.alt || '')).join('')}</div>`; });
 window.showScreen = (ph, i) => $$('img', ph).forEach((m, k) => m.classList.toggle('on', k === i));
 
@@ -29,10 +29,10 @@ window.onRoll = (page, fn) => scrollers.push([page, fn]); // runs fn while that 
 window.Site = ({ pages = {}, swap, titles = {} }) => {
   const { animate, inView, stagger, press } = Motion, seen = new Set(), names = $$('[data-page]').map(p => p.dataset.page);
   let now = null;
-  $$('[data-store]').forEach(a => { a.href = '#download'; a.classList.add('store'); a.innerHTML = `${APPLE}<span>${a.dataset.store || 'Download on the App Store'}</span>`; });
+  $$('[data-store]').forEach(a => { a.href = window.REAL ? '/download' : '#download'; a.classList.add('store'); a.innerHTML = `${APPLE}<span>${a.dataset.store || 'Download on the App Store'}</span>`; });
   fillPhones();
   $$('[data-faq]').forEach(box => {
-    box.innerHTML = FAQ.map((g, i) => `<section class="fq" id="faq-${i}"><h3>${g.t}</h3><div>${g.q.map(([q, a]) => `<details${/Android/.test(q) ? ' id="faq-android"' : ''}><summary><span>${q}</span><i aria-hidden="true"></i></summary><div class="an"><p>${a}</p></div></details>`).join('')}</div></section>`).join('');
+    if (!box.children.length) box.innerHTML = FAQ.map((g, i) => `<section class="fq" id="faq-${i}"><h3>${g.t}</h3><div>${g.q.map(([q, a]) => `<details${/Android/.test(q) ? ' id="faq-android"' : ''}><summary><span>${q}</span><i aria-hidden="true"></i></summary><div class="an"><p>${a}</p></div></details>`).join('')}</div></section>`).join('');
     $$('details', box).forEach(d => { const s = $('summary', d), b = $('.an', d); s.addEventListener('click', e => { if (calm) return; e.preventDefault(); const open = !d.classList.contains('open'); d.classList.toggle('open', open); if (open) { d.open = true; animate(b, { height: [0, b.scrollHeight], opacity: [0, 1] }, { duration: .45, ease: EASE }).then(() => b.style.height = ''); } else animate(b, { height: [b.offsetHeight, 0], opacity: 0 }, { duration: .32, ease: EASE }).then(() => { d.open = false; b.style.height = ''; }); }); });
   });
 
@@ -49,8 +49,8 @@ window.Site = ({ pages = {}, swap, titles = {} }) => {
 
   const open = (name, spot) => {
     $$('[data-page]').forEach(p => p.hidden = p.dataset.page !== name);
-    now = name; document.body.dataset.now = name; document.title = (titles[name] ? titles[name] + ' - ' : '') + 'emerge';
-    $$('nav a[href^="#"], footer a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + ($(`[data-page=${name}]`).dataset.under || name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    now = name; document.body.dataset.now = name; if (!window.REAL) document.title = (titles[name] ? titles[name] + ' - ' : '') + 'emerge';
+    if (!window.REAL) $$('nav a[href^="#"], footer a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + ($(`[data-page=${name}]`).dataset.under || name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const root = $(`[data-page="${name}"]`);
     scrollTo({ top: 0, behavior: 'instant' });
     if (!seen.has(name)) { seen.add(name); arm(root); pages[name]?.(root); }
@@ -59,7 +59,7 @@ window.Site = ({ pages = {}, swap, titles = {} }) => {
     return root;
   };
   const go = async first => {
-    const h = location.hash.slice(1), spot = h && !names.includes(h) ? document.getElementById(h) : null, page = names.includes(h) ? h : spot?.closest('[data-page]')?.dataset.page || 'home';
+    const h = location.hash.slice(1), spot = h && !names.includes(h) ? document.getElementById(h) : null, page = names.includes(h) ? h : spot?.closest('[data-page]')?.dataset.page || names[0];
     if (spot?.matches('details')) { spot.open = true; spot.classList.add('open'); }
     document.body.classList.remove('menu'); $('.burger')?.setAttribute('aria-expanded', 'false');
     if (first) return open(page, spot);
@@ -69,13 +69,14 @@ window.Site = ({ pages = {}, swap, titles = {} }) => {
   };
   addEventListener('hashchange', () => go());
   // Pressing a link to the page you are on still takes you to its top
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); if (a.closest('[data-page=download]') && a.hasAttribute('data-store')) note('emerge isn\'t on the App Store yet.'); else go(); } });
+  document.addEventListener('click', e => { if (window.REAL && now === 'download' && e.target.closest('a[data-store]')) { e.preventDefault(); return note(SOON); } const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); if (a.closest('[data-page=download]') && a.hasAttribute('data-store')) note(SOON); else go(); } });
   $('.burger')?.addEventListener('click', e => { const on = document.body.classList.toggle('menu'); e.currentTarget.setAttribute('aria-expanded', on); if (on && !calm) animate('.links a', { opacity: [0, 1], y: [24, 0] }, { duration: .6, delay: stagger(.05), ease: EASE }); });
   addEventListener('keydown', e => { if (e.key === 'Escape') { document.body.classList.remove('menu'); $('.burger')?.setAttribute('aria-expanded', 'false'); } });
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); note('Address copied.'); } catch { note(b.dataset.copy); } }));
   if (!calm) press('.store, .btn', b => { animate(b, { scale: .97 }, { duration: .12 }); return () => animate(b, { scale: 1 }, { type: 'spring', stiffness: 420, damping: 22 }); });
   go(true);
 };
+const SOON = 'emerge isn\'t on the App Store yet.';
 let noteTimer;
 window.note = t => { let n = $('.note'); if (!n) { n = document.createElement('div'); n.className = 'note'; n.setAttribute('role', 'status'); document.body.append(n); } n.textContent = t; n.classList.add('on'); clearTimeout(noteTimer); noteTimer = setTimeout(() => n.classList.remove('on'), 3200); };
 

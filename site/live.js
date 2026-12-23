@@ -23,7 +23,7 @@ window.journey = (today, relapses = []) => {
 
 const P = (r, deg) => [450 - r * Math.cos(deg * Math.PI / 180), 797 - r * Math.sin(deg * Math.PI / 180)].map(v => v.toFixed(1));
 const SAND = '#dfdcd5', LABEL = '#d2cfc9', TAUPE = '#a1998c', GREEN = '#5edb6a';
-const art = (d, x, y, s, on) => `<image href="site/img/i/milestone-${d === 1 ? '1-day' : d + '-days'}.webp" x="${x}" y="${y}" width="${s}" height="${s}"${on ? '' : ' class="grey"'}/>`;
+const art = (d, x, y, s, on) => `<image href="/site/img/i/milestone-${d === 1 ? '1-day' : d + '-days'}.webp" x="${x}" y="${y}" width="${s}" height="${s}"${on ? '' : ' class="grey"'}/>`;
 const bar = f => f <= 50 ? f / 150 : 1 / 3 + (f - 50) / 75;
 
 // The four growth stages as dots, as on Home and in Insights
@@ -48,8 +48,8 @@ const home = {
    <text data-k="count3" x="852" y="1505" text-anchor="end" font-size="29" font-weight="500" fill="${LABEL}"></text>
    <rect data-k="seg1" class="tick" x="76" y="1562" width="243" height="9" rx="4.5" fill="${GREEN}"/><rect data-k="seg2" class="tick" x="328" y="1562" width="243" height="9" rx="4.5" fill="${GREEN}"/>
    <defs><clipPath id="ev${id}"><rect x="60" y="1300" width="780" height="104"/></clipPath><clipPath id="mo${id}"><rect x="170" y="1596" width="660" height="160"/></clipPath></defs>
-   <g data-k="evening" class="tick"><image href="site/img/s/home-done.webp" y="1290" width="900" height="480" clip-path="url(#ev${id})"/>${done(111, 1352)}<text x="184" y="1387" font-size="29" font-weight="500" fill="${LABEL}">Good · Reflected today</text><text x="780" y="1365" text-anchor="end" font-size="33.6" font-weight="500" fill="${LABEL}">Edit</text><path d="M806 1339l14 14-14 14" class="ln" stroke="${LABEL}" stroke-width="3.4"/></g>
-   <g data-k="morning" class="tick"><image href="site/img/s/home-done.webp" y="1290" width="900" height="480" clip-path="url(#mo${id})"/>${done(792, 1676)}<text x="197" y="1668" font-size="38" font-weight="700" fill="${LABEL}">Morning Routine</text><text x="197" y="1716" font-size="29" font-weight="500" fill="${GREEN}">Completed at 8:12 AM</text></g>`,
+   <g data-k="evening" class="tick"><image href="/site/img/s/home-done.webp" y="1290" width="900" height="480" clip-path="url(#ev${id})"/>${done(111, 1352)}<text x="184" y="1387" font-size="29" font-weight="500" fill="${LABEL}">Good · Reflected today</text><text x="780" y="1365" text-anchor="end" font-size="33.6" font-weight="500" fill="${LABEL}">Edit</text><path d="M806 1339l14 14-14 14" class="ln" stroke="${LABEL}" stroke-width="3.4"/></g>
+   <g data-k="morning" class="tick"><image href="/site/img/s/home-done.webp" y="1290" width="900" height="480" clip-path="url(#mo${id})"/>${done(792, 1676)}<text x="197" y="1668" font-size="38" font-weight="700" fill="${LABEL}">Morning Routine</text><text x="197" y="1716" font-size="29" font-weight="500" fill="${GREEN}">Completed at 8:12 AM</text></g>`,
   draw: (k, s) => {
     const f = s.next ? (s.streak - s.prev) / (s.next - s.prev) : 1, end = s.today, from = Math.max(1, end - 29);
     k.arc.style.strokeDasharray = `${f} 2`; k.arc.style.opacity = f ? 1 : 0; k.knob.style.transform = `rotate(${f * 180}deg)`; k.knobn.textContent = s.streak;

@@ -1,5 +1,5 @@
 { const { animate } = Motion, small = () => innerWidth < 900;
-let rays = null; try { rays = ParticleRays($('#rays'), { color: '#ff9a63', particleColor: '#ffc79a', intensity: .7, rayCount: 11, introDuration: 2.2, particleCount: small() ? 6000 : 13000, spread: small() ? 1.4 : 1.7, length: 1.12 }); } catch { }
+let rays = null; try { rays = ParticleRays($('#rays'), { color: '#ff9a63', particleColor: '#ffc79a', intensity: .7, rayCount: 11, introDuration: window.REAL && document.body.querySelector('[data-page=home]') === null ? .8 : 2.2, particleCount: small() ? 6000 : 13000, spread: small() ? 1.4 : 1.7, length: 1.12 }); } catch { }
 const light = v => rays?.set({ intensity: v * (small() ? .62 : 1) }), rest = { home: .72, features: .34, about: .5, support: .3, download: .95, blog: .4 };
 // The light belongs to the first and last screen of a page. In between, the page is still and dark.
 onRoll('*', () => { document.body.style.setProperty('--navbg', ramp(scrollY, 10, 120)); const left = document.documentElement.scrollHeight - scrollY - innerHeight;
@@ -33,7 +33,7 @@ let shown = 0; const show = d => { d = Math.round(d); if (d === shown) return; s
   tell(d); const t = left(d); if ($('#note').textContent !== t) $('#note').textContent = t;
   $$('#shelf li, .mst button').forEach(e => e.classList.toggle('on', +e.dataset.day <= d)); };
 if (day) {
-  if ($('#shelf')) $('#shelf').innerHTML = [1, 3, 7, 14, 30, 60, 90].map(d => `<li data-day="${d}"><img src="site/img/i/milestone-${d === 1 ? '1-day' : d + '-days'}.webp" alt="" width="68" height="68">${d} ${d === 1 ? 'day' : 'days'}</li>`).join('');
+  if ($('#shelf')) $('#shelf').innerHTML = [1, 3, 7, 14, 30, 60, 90].map(d => `<li data-day="${d}"><img src="/site/img/i/milestone-${d === 1 ? '1-day' : d + '-days'}.webp" alt="" width="68" height="68">${d} ${d === 1 ? 'day' : 'days'}</li>`).join('');
   let run = null; const label = $('#play span'), // While the playback rests at an event, a ring fills beside the button and says which day comes next
     rest = to => { const el = $('#rest'); if (!el) return; el.classList.toggle('on', !!to); day.parentNode.classList.toggle('rest-on', !!to); if (to) $('span', el).textContent = `Continues to day ${to}`; },
     stop = () => { run?.stop(); run = null; rest(0); if (label) { label.textContent = 'Play 90 days'; $('#play path').setAttribute('d', 'M7 4.5v15l12-7.5z'); } };
@@ -69,7 +69,7 @@ const grid = $('#grid'); if (grid) { let today = 48, rel = new Set([15]);
     bs.forEach((b, i) => { const d = i + 1, r = rel.has(d) && d < today; b.className = (d < today ? r ? 'r' : 'c' : '') + (d === today ? ' t' : ''); b.tabIndex = d === today ? 0 : -1; b.setAttribute('aria-label', `Day ${d}${d === today ? ', chosen' : r ? ', relapse' : ''}`); });
     const y = today - 1, has = rel.has(y); $('#rel').textContent = today === 1 ? 'Choose a later day' : has ? `Remove the relapse on day ${y}` : `Add a relapse on day ${y}`; $('#rel').disabled = today === 1;
     const n = (v, u = 'day') => `${v} ${u}${v === 1 ? '' : 's'}`; $('#s1').textContent = n(s.streak); $('#s2').textContent = `${s.total} of ${s.done}`; $('#s3').textContent = `${s.balance} of 100`; $('#s4').textContent = STAGES[s.stage];
-    $('#s5').innerHTML = s.kept.length ? s.kept.sort((a, b) => a - b).map(m => `<img src="site/img/i/milestone-${m === 1 ? '1-day' : m + '-days'}.webp" alt="${n(m)}" title="${n(m)}">`).join('') : 'None yet'; };
+    $('#s5').innerHTML = s.kept.length ? s.kept.sort((a, b) => a - b).map(m => `<img src="/site/img/i/milestone-${m === 1 ? '1-day' : m + '-days'}.webp" alt="${n(m)}" title="${n(m)}">`).join('') : 'None yet'; };
   const go = (d, f) => { today = clamp(d, 1, 90); draw(); f && bs[today - 1].focus(); }; let down = false;
   grid.addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) { down = true; e.target.releasePointerCapture?.(e.pointerId); go(+b.dataset.d); } }); grid.addEventListener('pointermove', e => { if (!down) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#grid button'); if (b && +b.dataset.d !== today) go(+b.dataset.d); }); addEventListener('pointerup', () => down = false); addEventListener('pointercancel', () => down = false);
   grid.addEventListener('click', e => { const b = e.target.closest('button'); b && +b.dataset.d !== today && go(+b.dataset.d); });
@@ -79,7 +79,7 @@ const grid = $('#grid'); if (grid) { let today = 48, rel = new Set([15]);
 // Features: the four growth stages in a live phone
 const needs = [['15 or more relapses', 4], ['7 to 14 relapses', 6], ['1 to 6 relapses', 8], ['No relapses', 10]].map(([n, p], i) => `<ul class="pt"><li><b>${n}</b> in 30 days</li><li>A relapse lowers your balance by <b>${p}</b> points</li><li>${i === 3 ? 'This is the highest stage' : 'Fewer relapses take you to the next stage'}</li></ul>`);
 const stage = i => { growth.forEach(f => f({ ...at(32), stage: i })); $$('.stage4 button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('.stagenote').innerHTML = needs[i]; };
-$('.stage4').innerHTML = STAGES.map(s => `<button>${s}</button>`).join(''); $$('.stage4 button').forEach((b, i) => b.addEventListener('click', () => stage(i))); stage(2);
+if ($('.stage4')) { $('.stage4').innerHTML = STAGES.map(s => `<button>${s}</button>`).join(''); $$('.stage4 button').forEach((b, i) => b.addEventListener('click', () => stage(i))); stage(2); }
 const items = $$('.si'); if (items.length) { const pick = i => { items.forEach((x, k) => { x.classList.toggle('on', k === i); $('button', x).setAttribute('aria-expanded', k === i); }); $$('.sp').forEach((x, k) => x.classList.toggle('on', k === i)); }; items.forEach((x, i) => $('h2 button', x).addEventListener('click', () => { pick(i); if (small()) setTimeout(() => x.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }), 520); }));
   const byHash = () => { const i = items.findIndex(x => '#' + x.id === location.hash); if (i >= 0) pick(i); }; addEventListener('hashchange', byHash); byHash(); }
 const strip = $('#strip'); let stripMark = () => { }; if (strip) { const rows = $$('.row', strip), bs = $$('#tabs button'), put = glide($('#tabs'), bs, $('#tabs .pill')); let on = -1;
@@ -102,5 +102,5 @@ Site({ titles: { ...Object.fromEntries($$('[data-title]').map(p => [p.dataset.pa
   // Between pages the light dips and comes back
   swap: async (open, name) => { const m = $('[data-page]:not([hidden])'); await animate([m, $('.end')], { opacity: 0 }, { duration: .22 }); const n = open(); m.style.opacity = ''; enter(name); await animate([n, $('.end')], { opacity: [0, 1] }, { duration: .5 }); n.style.opacity = ''; }
 });
-document.fonts?.ready.then(() => { mark(); segMark(); stripMark(); });
+light(rest[document.body.dataset.now] ?? .1); document.fonts?.ready.then(() => { mark(); segMark(); stripMark(); });
 }

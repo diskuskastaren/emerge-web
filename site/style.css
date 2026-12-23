@@ -173,3 +173,5 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:14px 40px;padding:26
 .next{text-align:center;margin-top:18px;line-height:1.3}.h2v .acts{grid-template-columns:max-content}
 @media(min-width:1141px){.v2 .trio3{--c:clamp(190px,calc((100svh - 414px)*.468),min(272px,24vw))}}
 @media(max-width:900px){.h2v .acts{grid-template-columns:min(100%,272px)}.next{margin-top:22px}}
+/* On the real site each page has its own address. The browser fades between them. */
+@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
