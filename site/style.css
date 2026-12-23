@@ -115,7 +115,7 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:14px 40px;padding:26
 .pts button:hover{background:rgba(39,42,45,.85)}.pts button[aria-pressed=true]{background:rgba(48,52,56,.9);box-shadow:inset 0 0 0 1.5px rgba(242,215,176,.62)}
 .v2 .trio3{--c:clamp(196px,calc((100svh - 372px)*.468),min(272px,24vw))}
 .two-v{display:grid;gap:12px}.notes{display:grid}.notes p{grid-area:1/1;visibility:hidden}.notes p.on{visibility:visible}
-@media(max-width:1140px){.v2 .trio3{--c:min(236px,23vw)}}
+@media(max-width:1140px){.v2 .trio3,.v2 .h2v .hl{--c:min(236px,23vw)}}
 @media(max-width:900px){.v2 .trio3{--c:min(224px,54vw)}.v2 .links{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-radius:0}.menu.v2 .links,.menu .v2 .links{background:var(--bg);padding:100px var(--pad)}.v2 .links a{font-size:23px;padding:9px 0}.pts{grid-auto-flow:row}.about-tab{text-align:left}}
 .lv .tick{opacity:0;transition:opacity .35s}.lv .tick.on{opacity:1}
 .pair button[aria-pressed=true]{background:var(--ink)!important;color:#101112}.hero.h2v{padding-top:92px}
@@ -174,7 +174,10 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:14px 40px;padding:26
 
 /* Hero: the way on to Features under the cards */
 .next{text-align:center;margin-top:18px;line-height:1.3}.h2v .acts{grid-template-columns:max-content}
-@media(min-width:1141px){.v2 .trio3{--c:clamp(190px,calc((100svh - 414px)*.468),min(272px,24vw))}}
+@media(min-width:1141px){.v2 .trio3,.v2 .h2v .hl{--c:clamp(190px,calc((100svh - 414px)*.468),min(272px,24vw))}}
 @media(max-width:900px){.h2v .acts{grid-template-columns:min(100%,272px)}.next{margin-top:22px}}
 /* On the real site each page has its own address. The browser fades between them. */
 @view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* The text and the phones on Home sit together in the middle, with the text level with the phones */
+@media(min-width:901px){.h2v{grid-template-columns:max-content minmax(0,640px);justify-content:center;align-items:start;align-content:center;gap:clamp(24px,5vw,84px)}.h2v .hl{height:calc(var(--c)*2.1);align-content:center}.h2v .hl .lead{max-width:22em}}
+@media(min-width:901px) and (max-width:1140px){.h2v .hl .lead{max-width:19em}}
