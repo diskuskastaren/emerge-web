@@ -3,7 +3,7 @@
 .xl{font-size:clamp(32px,3.9vw,54px);line-height:1.05;letter-spacing:-.034em;text-wrap:balance}
 [data-now=about] .end{display:none}
 /* The same picture as on Home, darker, since this page starts with running text */
-body[data-now=about]::before{background-image:linear-gradient(rgba(10,13,15,.82),rgba(11,11,11,.78) 50%,var(--bg) 96%),url(img/bg.jpg)}
+body:is([data-now=about],[data-now=support])::before{background-image:linear-gradient(rgba(10,13,15,.82),rgba(11,11,11,.78) 50%,var(--bg) 96%),url(img/bg.jpg)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* The first screen: the headline to the left, the story to the right, on the same top line */
 .why{display:grid;grid-template-columns:1fr 1.08fr;gap:36px clamp(44px,7vw,116px);align-items:start;padding-block:clamp(120px,21svh,196px) clamp(56px,7vw,100px)}.lede{container-type:inline-size;display:grid;gap:22px}.lede h1{font-size:min(62px,10.3cqi);line-height:1.02;letter-spacing:-.04em;font-weight:600;white-space:nowrap}.lede .lead{max-width:22em;font-size:clamp(18px,1.5vw,21px);line-height:1.45;color:#f1f2f3}

@@ -32,7 +32,6 @@ window.Site = ({ pages = {}, swap, titles = {} }) => {
   $$('[data-store]').forEach(a => { a.href = window.REAL ? '/download' : '#download'; a.classList.add('store'); a.innerHTML = `${APPLE}<span>${a.dataset.store || 'Download on the App Store'}</span>`; });
   fillPhones();
   $$('[data-faq]').forEach(box => {
-    if (!box.children.length) box.innerHTML = FAQ.map((g, i) => `<section class="fq" id="faq-${i}"><h3>${g.t}</h3><div>${g.q.map(([q, a]) => `<details${/Android/.test(q) ? ' id="faq-android"' : ''}><summary><span>${q}</span><i aria-hidden="true"></i></summary><div class="an"><p>${a}</p></div></details>`).join('')}</div></section>`).join('');
     $$('details', box).forEach(d => { const s = $('summary', d), b = $('.an', d); s.addEventListener('click', e => { if (calm) return; e.preventDefault(); const open = !d.classList.contains('open'); d.classList.toggle('open', open); if (open) { d.open = true; animate(b, { height: [0, b.scrollHeight], opacity: [0, 1] }, { duration: .45, ease: EASE }).then(() => b.style.height = ''); } else animate(b, { height: [b.offsetHeight, 0], opacity: 0 }, { duration: .32, ease: EASE }).then(() => { d.open = false; b.style.height = ''; }); }); });
   });
 
@@ -59,7 +58,8 @@ window.Site = ({ pages = {}, swap, titles = {} }) => {
     return root;
   };
   const go = async first => {
-    const h = location.hash.slice(1), spot = h && !names.includes(h) ? document.getElementById(h) : null, page = names.includes(h) ? h : spot?.closest('[data-page]')?.dataset.page || names[0];
+    const h = location.hash.slice(1); let spot = h && !names.includes(h) ? document.getElementById(h) : null; const page = names.includes(h) ? h : spot?.closest('[data-page]')?.dataset.page || names[0];
+    if (spot) spot = window.reveal?.(spot) || spot; // Support shows one category at a time and picks the right one first
     if (spot?.matches('details')) { spot.open = true; spot.classList.add('open'); }
     document.body.classList.remove('menu'); $('.burger')?.setAttribute('aria-expanded', 'false');
     if (first) return open(page, spot);
@@ -73,7 +73,7 @@ window.Site = ({ pages = {}, swap, titles = {} }) => {
   $('.burger')?.addEventListener('click', e => { const on = document.body.classList.toggle('menu'); e.currentTarget.setAttribute('aria-expanded', on); if (on && !calm) animate('.links a', { opacity: [0, 1], y: [24, 0] }, { duration: .6, delay: stagger(.05), ease: EASE }); });
   addEventListener('keydown', e => { if (e.key === 'Escape') { document.body.classList.remove('menu'); $('.burger')?.setAttribute('aria-expanded', 'false'); } });
   $$('[data-tell]').forEach(a => { a.setAttribute('role', 'button'); a.addEventListener('click', e => { e.preventDefault(); notifyMe(); }); a.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); notifyMe(); } }); });
-  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); note('Address copied.'); } catch { note(b.dataset.copy); } }));
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); note('Email address copied'); } catch { note(b.dataset.copy); } }));
   if (!calm) press('.store, .btn', b => { animate(b, { scale: .97 }, { duration: .12 }); return () => animate(b, { scale: 1 }, { type: 'spring', stiffness: 420, damping: 22 }); });
   go(true);
 };
