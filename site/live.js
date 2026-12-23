@@ -108,7 +108,7 @@ const curve = o => ({
 });
 const insights = curve({ num: 933, bar: 992, zone: 1146, size: 38, top: 1199, per: 2.26 }), balance = curve({ num: 574, bar: 632, zone: 576, size: 56, top: 737, per: 3.6, sum: 1288 });
 // The screens each phone holds. Progress and Emergers have two views, and you switch between them on the phone as in the app.
-const kinds = { home: [['home-live', home]], progress: [['progress-live', progress], ['insights-live', insights]], balance: [['balance-live', balance]], emergers: [['emergers'], ['groups']] }, t0 = Date.now(); let ids = 0;
+const kinds = { home: [['home-live', home]], progress: [['progress-live', progress], ['insights-live', insights]], balance: [['balance-live', balance]], emergers: [['emergers'], ['groups']], log: [['activities'], ['events']] }, t0 = Date.now(); let ids = 0;
 // Turns <div class="ph" data-live="home"> into a phone and returns a function that shows a state in it
 window.Live = ph => {
   const views = kinds[ph.dataset.live], draws = [];

@@ -7,7 +7,7 @@ onRoll('*', () => { document.body.style.setProperty('--navbg', ramp(scrollY, 10,
 onRoll('about', () => { if (!calm) $('#ridge').style.transform = `translateY(${-travel($('.wide')) * 21}%)`; });
 
 // Every live phone. The made-up person had a relapse on day 15 and is on day 48, as in the app's own screens.
-const growth = $$('[data-page=features] [data-live=home]').map(Live), runs = $$('.duo [data-live]').map(Live), others = $$('[data-live]:empty').map(Live), at = d => journey(d + 16, [15]);
+const growth = $$('#f-growth [data-live=home]').map(Live), runs = $$('.duo [data-live]').map(Live), others = $$('[data-live]:empty').map(Live), at = d => journey(d + 16, [15]);
 others.forEach(f => f(at(32)));
 
 // Ninety days in the app: a new user's first 90 days with one relapse, on day 19. Every number follows from the app's rules.
@@ -86,8 +86,12 @@ const grid = $('#grid'); if (grid) { let today = 48, rel = new Set([15]);
   $('#rel').addEventListener('click', () => { const y = today - 1; rel.has(y) ? rel.delete(y) : rel.add(y); draw(); }); $('#reset').addEventListener('click', () => { today = 48; rel = new Set([15]); draw(); }); draw(); }
 
 // Features: the four growth stages in a live phone
-const needs = [['15 or more relapses', 4], ['7 to 14 relapses', 6], ['1 to 6 relapses', 8], ['No relapses', 10]].map(([n, p], i) => `<ul class="pt"><li><b>${n}</b> in 30 days</li><li>A relapse lowers your balance by <b>${p}</b> points</li><li>${i === 3 ? 'This is the highest stage' : 'Fewer relapses take you to the next stage'}</li></ul>`);
-const stage = i => { growth.forEach(f => f({ ...at(32), stage: i })); $$('.stage4 button').forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.toggle('past', k < i); }); $('.gsn').textContent = STAGES[i]; $('.stagenote').innerHTML = needs[i]; };
+const STEPS = [['15 or more relapses', 4, 'Recognize your patterns.', 'Start understanding your triggers, identifying recurring behaviors and building awareness of your habits.'],
+  ['7-14 relapses', 6, 'Build consistency.', 'Develop healthier routines and learn how to respond differently to familiar triggers.'],
+  ['1-6 relapses', 8, 'Reinforce your progress.', 'Build on the habits that work for you and strengthen your ability to manage difficult moments.'],
+  ['No relapses', 10, 'Maintain your progress.', 'Continue practicing the habits and strategies that helped you reach this stage, even when things get difficult.']];
+if ($('.stagenote')) $('.stagenote').innerHTML = STEPS.map(([n, p, t, d], i) => `<div data-note><p class="sub"><b>Stage ${i + 1}. ${t}</b> ${d}</p><ul class="pt"><li>${n} in 30 days.</li><li>A relapse reduces your balance by ${p} points.</li></ul></div>`).join('');
+const stage = i => { growth.forEach(f => f({ ...at(32), stage: i })); $$('.stage4 button').forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.toggle('past', k < i); }); $('.gsn').textContent = STAGES[i]; $$('.stagenote [data-note]').forEach((n, k) => n.classList.toggle('on', k === i)); };
 if ($('.stage4')) { $('.stage4').innerHTML = STAGES.map(s => `<button aria-label="${s}" title="${s}"><i></i></button>`).join(''); $$('.stage4 button').forEach((b, i) => b.addEventListener('click', () => stage(i))); stage(2); }
 const items = $$('.si'); if (items.length) { const pick = i => { items.forEach((x, k) => { x.classList.toggle('on', k === i); $('button', x).setAttribute('aria-expanded', k === i); }); $$('.sp').forEach((x, k) => x.classList.toggle('on', k === i)); }; items.forEach((x, i) => $('h2 button', x).addEventListener('click', () => { pick(i); if (small()) setTimeout(() => x.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }), 520); }));
   const byHash = () => { const i = items.findIndex(x => '#' + x.id === location.hash); if (i >= 0) pick(i); }; addEventListener('hashchange', byHash); byHash(); }
