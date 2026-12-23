@@ -49,7 +49,7 @@ window.Site = ({ pages = {}, swap, titles = {} }) => {
 
   const open = (name, spot) => {
     $$('[data-page]').forEach(p => p.hidden = p.dataset.page !== name);
-    now = name; document.body.dataset.now = name; if (!window.REAL) document.title = (titles[name] ? titles[name] + ' - ' : '') + 'emerge';
+    now = name; document.body.dataset.now = name; if (!window.REAL) document.title = titles[name] ? titles[name] + ' - emerge' : 'Emerge - Quit Porn Forever';
     if (!window.REAL) $$('nav a[href^="#"], footer a[href^="#"]').forEach(a => a.getAttribute('href') === '#' + ($(`[data-page=${name}]`).dataset.under || name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const root = $(`[data-page="${name}"]`);
     scrollTo({ top: 0, behavior: 'instant' });
