@@ -1,4 +1,4 @@
-/* About Us: the example month, the three principles and the mountain behind the page. */
+/* About Us: the example month, and the three principles. */
 // Thirty days with a relapse on the last one. The balance comes from the app's rules in live.js; the plan is how many activities are logged a day.
 { const s = window.journey(31, [30], [[1, 2, 1, 0, 2, 1, 1], [1, 2, 1, 1, 2, 0, 1], [1, 2, 2, 1, 2, 2, 2], [2, 2, 1, 2, 2, 1, 2], [2, 0]]);
 window.MONTH = { at: d => ({ streak: d === 30 ? 0 : d, total: Math.min(d, 29), percent: Math.round(Math.min(d, 29) / d * 100), balance: s.curve[d - 1] }) };
@@ -19,8 +19,5 @@ if (box) {
   const play = () => { stop(); if (calm) return show(30); show(1); const mine = turn; run = animate(1, 29, { duration: 4.6, ease: 'linear', onUpdate: d => mine === turn && show(d), onComplete: () => { if (mine !== turn) return; const t = setTimeout(() => { run = null; show(30); }, 900); run = { stop: () => clearTimeout(t) }; } }); };
   range.addEventListener('input', () => { stop(); show(+range.value); }); $('#again').addEventListener('click', play);
   if (!calm) inView($('.arc', box), () => { play(); }, { amount: .6 });
-  // The mountain is sharp at the top, then gives way to the same soft picture as on Home, which stays in the background while you read
-  const peak = $('.peak'), veil = $('.veil'), out = $('.out');
-  onRoll('about', () => { peak.style.opacity = ramp(innerHeight * .85 - scrollY, 0, innerHeight * .7).toFixed(3); veil.style.opacity = (.62 * ramp(scrollY, innerHeight * .5, innerHeight) * (1 - ramp(innerHeight - out.getBoundingClientRect().top, 0, innerHeight * .6))).toFixed(3); });
 }
 const ways = $$('.way'); ways.forEach(w => $('button', w).addEventListener('click', () => ways.forEach(o => { const on = o === w; o.classList.toggle('on', on); $('button', o).setAttribute('aria-expanded', on); }))); }
