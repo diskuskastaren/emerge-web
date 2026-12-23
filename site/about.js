@@ -20,4 +20,4 @@ if (box) {
   range.addEventListener('input', () => { stop(); show(+range.value); }); $('#again').addEventListener('click', play);
   if (!calm) inView($('.arc', box), () => { play(); }, { amount: .6 });
 }
-const ways = $$('.way'); ways.forEach(w => $('button', w).addEventListener('click', () => ways.forEach(o => { const on = o === w; o.classList.toggle('on', on); $('button', o).setAttribute('aria-expanded', on); }))); }
+}
