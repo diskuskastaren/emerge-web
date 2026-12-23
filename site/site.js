@@ -91,7 +91,6 @@ const strip = $('#strip'); let stripMark = () => { }; if (strip) { const rows = 
 
 const links = $$('.links a'), nav = glide($('.links'), links, $('.links .pill'));
 const mark = () => { const l = links.find(a => a.hasAttribute('aria-current')); $('.links .pill').style.opacity = l ? 1 : 0; l && nav(l); };
-links.forEach(a => a.addEventListener('pointerenter', () => { $('.links .pill').style.opacity = 1; nav(a); })); $('.links').addEventListener('pointerleave', mark);
 const fan = $$('.fan .ph'), enter = n => { light(rest[n] ?? .1); requestAnimationFrame(() => { mark(); n === 'home' && segMark(); n === 'features' && stripMark(); }); };
 // On a phone the three phones of version 3 are swiped, starting with Home
 const centre = () => { const r = $('.row3'); if (r) r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2; };
