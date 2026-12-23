@@ -112,7 +112,7 @@ function notifyMe() {
     tellBox.innerHTML = `<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <form novalidate><h2 id="tell-h">emerge for Android</h2><p>Leave your e-mail address and we'll write to you once, when emerge is on Google Play.</p>
 <label for="tell-e">E-mail address</label><div class="f"><input id="tell-e" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="tell-m tell-s"><button>Notify me</button></div>
-<p class="m" id="tell-m" role="alert"></p><p class="s" id="tell-s">We save only your address and the date, and delete them after that e-mail. To be removed sooner, write to <a href="mailto:support@myemerge.app">support@myemerge.app</a>.</p></form>
+<p class="m" id="tell-m" role="alert"></p><p class="s" id="tell-s">We save only your address and the date, and delete them after that e-mail. To be removed sooner, write to <a href="mailto:support@myemerge.app">support@myemerge.app</a>. <a href="${window.REAL ? '/privacy' : 'https://myemerge.app/privacy'}">Privacy Policy</a></p></form>
 <div class="ok" tabindex="-1" hidden><h2>You're on the list</h2><p>We'll write to you when emerge is on Google Play.</p><button type="button" class="done">Close</button></div>`;
     document.body.append(tellBox);
     const form = $('form', tellBox), input = $('input', tellBox), send = $('.f button', tellBox), msg = $('.m', tellBox), ok = $('.ok', tellBox);
