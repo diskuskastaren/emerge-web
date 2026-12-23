@@ -222,3 +222,4 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:14px 40px;padding:26
 @media(max-width:1359px){.bounce{width:100vw;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:26px max(20px,calc(50vw - 145px)) 34px}.bounce::-webkit-scrollbar{display:none}.bc{flex:0 0 290px;margin-inline:0 8px;scroll-snap-align:center}}
 @media(min-width:700px) and (max-width:1359px){.bounce{padding-inline:var(--pad);scroll-padding-inline:var(--pad)}.bc{scroll-snap-align:start}}
 @media(max-width:900px){.stories{padding-block:44px 50px}.stc{flex-direction:column;gap:14px;margin-top:12px}}
+.keep dd a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;border-radius:3px}
