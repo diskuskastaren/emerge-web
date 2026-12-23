@@ -137,3 +137,34 @@ function notifyMe() {
   }
   if (!tellBox.open) { tellBox.fresh(); tellBox.showModal(); $('input', tellBox).focus(); }
 }
+// Success stories: the cards bounce in, and the one you point at straightens while the others move aside
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width:1360px)'), TILT = [-5, -2.5, 1.5, 3, 5];
+  const spring = (c, k, to, stiff, damp, h) => { const v = 'v' + k; c[v] = (c[v] || 0) + ((to - c[k]) * stiff - (c[v] || 0) * damp) * h; c[k] += c[v] * h; };
+  document.querySelectorAll('.bounce').forEach(box => {
+    const cards = [...box.children], mid = (cards.length - 1) / 2; let at = -1, raf = 0, last = 0;
+    const goal = i => { const up = i === at, w = wide.matches; return { x: w && at >= 0 && !up ? Math.sign(i - at) * 14 : 0, y: up ? -8 : w ? Math.abs(i - mid) * 7 - 7 : 0, r: up ? 0 : TILT[i % 5] * (w ? 1 : .5), s: up ? (w ? 1.05 : 1.01) : 1, z: up ? 9 : i + 1 }; };
+    const s = cards.map((_, i) => ({ x: 0, y: goal(i).y, r: goal(i).r, s: calm ? 1 : 0, on: calm }));
+    const frame = now => {
+      const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000)), n = Math.ceil(dt * 240), h = dt / n; last = now; let moving = 0;
+      cards.forEach((el, i) => {
+        const c = s[i], g = goal(i), big = c.on ? g.s : 0;
+        if (calm) Object.assign(c, { x: g.x, y: g.y, r: g.r, s: g.s });
+        else for (let k = 0; k < n; k++) { spring(c, 'x', g.x, 210, 21, h); spring(c, 'y', g.y, 210, 21, h); spring(c, 'r', g.r, 210, 21, h); spring(c, 's', big, 170, 13, h); }
+        moving += Math.abs(g.x - c.x) + Math.abs(g.y - c.y) + Math.abs(g.r - c.r) + Math.abs(big - c.s) * 100 + Math.abs(c.vx || 0) + Math.abs(c.vy || 0) + Math.abs(c.vs || 0) * 100;
+        el.style.transform = `translate3d(${c.x.toFixed(2)}px,${c.y.toFixed(2)}px,0) rotate(${c.r.toFixed(3)}deg) scale(${Math.max(0, c.s).toFixed(4)})`; el.style.zIndex = g.z;
+      });
+      raf = moving > .05 ? requestAnimationFrame(frame) : 0;
+    };
+    const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }, go = i => { if (i !== at) { at = i; wake(); } };
+    wake(); wide.addEventListener('change', wake);
+    new IntersectionObserver((e, io) => { if (e.some(x => x.isIntersecting)) { io.disconnect(); cards.forEach((_, i) => setTimeout(() => { s[i].on = true; wake(); }, 150 + i * 100)); } }, { threshold: .3 }).observe(box);
+    const card = e => cards.indexOf(e.target.closest('.bc'));
+    // Between two cards the one that is up stays up, so nothing flickers under the pointer
+    box.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && card(e) >= 0) go(card(e)); });
+    box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') go(-1); });
+    box.addEventListener('click', e => { if (!e.target.closest('a')) go(card(e)); });
+    box.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) go(card(e)); });
+    box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) go(-1); });
+  });
+})();
