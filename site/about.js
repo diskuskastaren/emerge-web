@@ -23,6 +23,6 @@ if (box) {
 }
 const ways = $$('.way'); ways.forEach(w => $('button', w).addEventListener('click', () => ways.forEach(o => { const on = o === w; o.classList.toggle('on', on); $('button', o).setAttribute('aria-expanded', on); })));
 // Each promise lights up as it passes the middle of the window and fades when the next one comes
-const lines = $$('.hype li'), sky = $('.sky.high img'), low = $('.sky.low img');
-onRoll('about', () => { if (calm) return; sky.style.transform = `translate(-50%, ${(scrollY * .16).toFixed(1)}px)`; low.style.transform = `translate(-50%, ${((1 - travel($('.out'))) * -90).toFixed(1)}px)`;
+const lines = $$('.hype li');
+onRoll('about', () => { if (calm) return;
   lines.forEach(l => { const r = l.getBoundingClientRect(), m = (r.top + r.height / 2) / innerHeight; l.style.opacity = (m > .56 ? .14 + .86 * ramp(.95 - m, 0, .39) : .4 + .6 * ramp(m, .22, .5)).toFixed(3); }); }); }
