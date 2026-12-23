@@ -167,3 +167,4 @@ footer{display:grid;grid-template-columns:1fr auto auto;gap:14px 40px;padding:26
 /* The app screens are small and stand in a bright glow here, so they get a little more light and colour than the raw screenshots */
 .ph-s{filter:saturate(1.34) contrast(1.05) brightness(1.08)}.trio3 .p-l,.trio3 .p-r{filter:brightness(.96)}
 .words dd{color:#dccfc3}
+.hero .lead{text-wrap:balance}
