@@ -1,17 +1,26 @@
 /* Support: one category at a time, a search that stays on the page, and links straight to an answer.
+   On a wide screen the questions stand to the left and the chosen answer to the right; on a phone each answer opens under its question.
    Without this file all forty questions are shown under each other. */
 (() => {
   const root = $('[data-page=support]'); if (!root) return;
   const form = $('.s-find', root), input = $('#s-q', root), wipe = $('#s-x', root), box = $('.s-faq', root), hits = $('#s-hits', root), none = $('#s-none', root), count = $('#s-count', root), pick = $('#s-cat', root);
   const cats = $$('.s-cat', root), tabs = $$('.s-nav a', root), items = $$('.s-cat details', root).map(d => ({ d, home: d.parentNode }));
+  const wide = matchMedia('(min-width:901px)'), panel = $('.s-panel', root);
   let cat = cats[0].id, finding = false, timer;
+  items.forEach(o => $('.s-an', o.d).dataset.q = $('h4', o.d).textContent);
 
   const paint = () => {
     cats.forEach(c => c.hidden = finding || c.id !== cat);
     tabs.forEach(a => !finding && a.hash.slice(1) === cat ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    pick.value = cat; root.classList.toggle('finding', finding);
+    pick.value = cat; root.classList.toggle('finding', finding); settle();
   };
   const shut = d => { d.open = false; d.classList.remove('open'); $('.an', d).style.height = ''; };
+  // The wide screen always shows exactly one answer, and the panel is at least as tall as it
+  const only = d => { items.forEach(o => { if (o.d !== d) shut(o.d); }); d.open = true; d.classList.add('open'); $('.an', d).style.cssText = ''; fit(); };
+  const fit = () => { const a = wide.matches && $$('details[open] .s-an', panel).find(x => x.offsetParent); panel.style.minHeight = a ? Math.max(430, a.offsetHeight + 10) + 'px' : ''; };
+  const settle = () => { if (!wide.matches) return fit(); const list = finding ? hits : $('.s-list', cats.find(c => c.id === cat)), d = $('details[open]', list) || $('details', list); d ? only(d) : fit(); };
+  root.addEventListener('click', e => { const s = e.target.closest('.s-list summary'); if (s && wide.matches) { e.preventDefault(); e.stopImmediatePropagation(); only(s.parentNode); if (panel.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); } }, true);
+  wide.addEventListener('change', settle); addEventListener('resize', fit); document.fonts?.ready.then(fit);
   const choose = id => { if (finding) clear(); cat = id; paint(); };
 
   // Words are compared without endings, so "relapsed" finds "relapse". Nothing typed here is sent or saved.
@@ -19,7 +28,7 @@
   const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').match(/[a-z0-9]+/g) || [];
   const stem = w => w.length < 4 ? w : w.replace(/(?:ing|ed|es|s|e)$/, m => w.length - m.length >= 3 ? '' : m);
   const words = s => [...new Set(plain(s).map(stem))];
-  items.forEach(o => { const q = $('summary span', o.d).firstChild.textContent, c = $('small', o.d).textContent, a = $('.s-an', o.d).cloneNode(true); $('.s-link', a).remove(); a.querySelectorAll('p,li,td,th').forEach(x => x.append(' ')); o.parts = [[10, words(q)], [6, words(o.d.dataset.keys)], [4, words(o.d.dataset.syn)], [3, words(c)], [1.5, words(a.textContent)]]; });
+  items.forEach(o => { const q = $('h4', o.d).textContent, c = $('small', o.d).textContent, a = $('.s-an', o.d).cloneNode(true); $('.s-link', a).remove(); a.querySelectorAll('p,li,td,th').forEach(x => x.append(' ')); o.parts = [[10, words(q)], [6, words(o.d.dataset.keys)], [4, words(o.d.dataset.syn)], [3, words(c)], [1.5, words(a.textContent)]]; });
   // One letter wrong, missing, extra or swapped with its neighbour
   const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)); };
   const worth = (o, t, same) => o.parts.reduce((s, [w, list]) => s + (list.some(x => same(x, t)) ? w * (list.includes(t) ? 1.2 : 1) : 0), 0);
@@ -56,6 +65,10 @@
   $$('.s-link', root).forEach(b => b.addEventListener('click', async () => { const u = (window.REAL ? location.origin : 'https://myemerge.app') + '/support#' + b.dataset.link; try { await navigator.clipboard.writeText(u); note('Link copied'); } catch { note(u); } }));
 
   // Called by core.js for every link to a place on a page: shows the category it is in, and gives back the question if the place is inside one
-  window.reveal = spot => { if (!root.contains(spot)) return; if (spot.matches('.s-list>.s-old')) spot = $('#' + spot.id + '~details', root); const o = items.find(o => o.d.contains(spot)), c = o ? o.home.parentNode : spot.closest('.s-cat'); if (c || spot.id === 'faq') { if (finding) clear(); } if (c) choose(c.id); return o?.d || spot; };
+  window.reveal = spot => { if (!root.contains(spot)) return; const from = spot; if (spot.matches('.s-list>.s-old')) spot = $('#' + spot.id + '~details', root); const o = items.find(o => o.d.contains(spot)), c = o ? o.home.parentNode : spot.closest('.s-cat'); if (c || spot.id === 'faq') { if (finding) clear(); } if (c) choose(c.id); const to = o?.d || spot;
+    if (o && wide.matches) only(o.d);
+    // The answer stands at the top of the panel, so a link to any question stops there and not at its row in the list
+    if (c) [to, from].forEach(x => x.style.scrollMarginTop = wide.matches ? x.getBoundingClientRect().top - box.getBoundingClientRect().top + 'px' : '');
+    return to; };
   form.hidden = $('.s-pick', root).hidden = false; root.classList.add('s-js'); paint();
 })();
