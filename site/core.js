@@ -14,7 +14,7 @@ window.travel = el => { const r = el.getBoundingClientRect(); return clamp((inne
 // How far a tall section with a sticky child has been scrolled
 window.pinned = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
 
-// App screens. <div class="ph" data-s="home" data-alt="..."> becomes an iPhone showing the real screenshot.
+// App screens. <div class="ph" data-s="habits" data-alt="..."> becomes an iPhone showing the real screenshot.
 window.shot = (s, alt = '') => `<img src="site/img/s/${s}.webp" alt="${alt}" width="900" height="1957" decoding="async" draggable="false">`;
 window.fillPhones = (root = document) => $$('.ph[data-s]:empty', root).forEach(p => { p.innerHTML = `<div class="ph-s">${p.dataset.s.split(' ').map((s, i) => shot(s, i ? '' : p.dataset.alt || '')).join('')}</div>`; });
 window.showScreen = (ph, i) => $$('img', ph).forEach((m, k) => m.classList.toggle('on', k === i));
