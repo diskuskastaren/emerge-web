@@ -4,7 +4,7 @@ window.FAQ = [
   { t: 'Getting started', q: [
     ['Who is emerge for?', 'Adults who want to quit porn or cut back on it. You set the goal yourself when you start, and you can change it later.'],
     ['What do I need to run it?', 'An iPhone with iOS 27 or later.'],
-    ['Is there an Android version?', 'Not yet, but it\'s coming to Google Play. There is no release date yet. Write to support@myemerge.app if you want an e-mail when it\'s out.'],
+    ['Is there an Android version?', 'Not yet, but it\'s coming to Google Play. There is no release date yet. Press Notify me on the Download page if you want an e-mail when it\'s out.'],
     ['Do I need an account?', 'No. Home, Progress and everything you do there work without one. Only Emergers, the community, has an account. It is created when you choose a nickname, without an e-mail address, a phone number or a password.'],
     ['Is emerge a treatment?', 'No. emerge is a self-help tool for building new habits at your own pace. It is not therapy, medical care or emergency help, and it cannot replace support from a professional.'] ] },
   { t: 'Days and progress', q: [

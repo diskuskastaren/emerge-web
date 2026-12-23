@@ -72,7 +72,7 @@ window.Site = ({ pages = {}, swap, titles = {} }) => {
   document.addEventListener('click', e => { if (window.REAL && now === 'download' && e.target.closest('a[data-store]')) { e.preventDefault(); return note(SOON); } const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); if (a.closest('[data-page=download]') && a.hasAttribute('data-store')) note(SOON); else go(); } });
   $('.burger')?.addEventListener('click', e => { const on = document.body.classList.toggle('menu'); e.currentTarget.setAttribute('aria-expanded', on); if (on && !calm) animate('.links a', { opacity: [0, 1], y: [24, 0] }, { duration: .6, delay: stagger(.05), ease: EASE }); });
   addEventListener('keydown', e => { if (e.key === 'Escape') { document.body.classList.remove('menu'); $('.burger')?.setAttribute('aria-expanded', 'false'); } });
-  $$('[data-tell]').forEach(a => a.addEventListener('click', () => note('Send the e-mail that opens. If nothing opens, write to support@myemerge.app.')));
+  $$('[data-tell]').forEach(a => { a.setAttribute('role', 'button'); a.addEventListener('click', e => { e.preventDefault(); notifyMe(); }); a.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); notifyMe(); } }); });
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); note('Address copied.'); } catch { note(b.dataset.copy); } }));
   if (!calm) press('.store, .btn', b => { animate(b, { scale: .97 }, { duration: .12 }); return () => animate(b, { scale: 1 }, { type: 'spring', stiffness: 420, damping: 22 }); });
   go(true);
@@ -99,3 +99,42 @@ window.Digits = (el, places = 2) => {
 };
 /* One moving marker behind the chosen option, after React Bits "Pill Nav" and "Glide Select" */
 window.glide = (box, items, pill) => { let at = null; const put = (el, soft = true) => { if (!el) return; at = el; const o = { x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight }; Motion.animate(pill, o, soft && !calm ? { type: 'spring', stiffness: 420, damping: 36 } : { duration: 0 }); }; new ResizeObserver(() => put(at, false)).observe(box); return put; };
+/* "Notify me": one address, saved in emerge's own database (table android_waitlist, write-only from here).
+   myemerge.app uses the real list; every other address uses the test database. */
+const LISTS = {
+  test: ['https://nhankwzaxjfgkgeaxdkq.supabase.co', 'sb_publishable_yao5NfZwRWQeGJDBm8FE7w__FHa-Vp9'],
+  live: null
+};
+let tellBox = null;
+function notifyMe() {
+  if (!tellBox) {
+    tellBox = document.createElement('dialog'); tellBox.className = 'tellbox'; tellBox.setAttribute('aria-labelledby', 'tell-h');
+    tellBox.innerHTML = `<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<form novalidate><h2 id="tell-h">emerge for Android</h2><p>Leave your e-mail address and we'll write to you once, when emerge is on Google Play.</p>
+<label for="tell-e">E-mail address</label><div class="f"><input id="tell-e" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="tell-m tell-s"><button>Notify me</button></div>
+<p class="m" id="tell-m" role="alert"></p><p class="s" id="tell-s">We save only your address and the date, and delete them after that e-mail. To be removed sooner, write to <a href="mailto:support@myemerge.app">support@myemerge.app</a>.</p></form>
+<div class="ok" tabindex="-1" hidden><h2>You're on the list</h2><p>We'll write to you when emerge is on Google Play.</p><button type="button" class="done">Close</button></div>`;
+    document.body.append(tellBox);
+    const form = $('form', tellBox), input = $('input', tellBox), send = $('.f button', tellBox), msg = $('.m', tellBox), ok = $('.ok', tellBox);
+    const say = t => { msg.textContent = t; input.toggleAttribute('aria-invalid', false); };
+    $('.x', tellBox).onclick = $('.done', tellBox).onclick = () => tellBox.close();
+    tellBox.addEventListener('click', e => { if (e.target === tellBox) tellBox.close(); });
+    tellBox.fresh = () => { form.reset(); say(''); form.hidden = false; ok.hidden = true; };
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); if (send.disabled) return;
+      const email = input.value.trim().toLowerCase();
+      if (!/^[^\s@<>",;:]{1,64}@[^\s@<>",;:]+\.[^\s@<>",;:.]{2,}$/.test(email)) { say('Check the address. It should look like name@example.com.'); input.setAttribute('aria-invalid', 'true'); return input.focus(); }
+      if (!window.REAL) return say('This is the design preview, so nothing was saved.');
+      const list = LISTS[/(^|\.)myemerge\.app$/.test(location.hostname) ? 'live' : 'test'], sorry = "That didn't work, so your address wasn't saved. Try again in a while, or write to support@myemerge.app.";
+      if (!list) return say(sorry);
+      say(''); send.disabled = true; send.textContent = 'Saving';
+      try {
+        const r = await fetch(list[0] + '/rest/v1/android_waitlist', { method: 'POST', headers: { apikey: list[1], 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ email }), referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(12000) });
+        if (!r.ok) throw 0;
+        form.hidden = true; ok.hidden = false; ok.focus();
+      } catch { say(sorry); }
+      send.disabled = false; send.textContent = 'Notify me';
+    });
+  }
+  if (!tellBox.open) { tellBox.fresh(); tellBox.showModal(); $('input', tellBox).focus(); }
+}

@@ -79,8 +79,8 @@ const grid = $('#grid'); if (grid) { let today = 48, rel = new Set([15]);
 
 // Features: the four growth stages in a live phone
 const needs = [['15 or more relapses', 4], ['7 to 14 relapses', 6], ['1 to 6 relapses', 8], ['No relapses', 10]].map(([n, p], i) => `<ul class="pt"><li><b>${n}</b> in 30 days</li><li>A relapse lowers your balance by <b>${p}</b> points</li><li>${i === 3 ? 'This is the highest stage' : 'Fewer relapses take you to the next stage'}</li></ul>`);
-const stage = i => { growth.forEach(f => f({ ...at(32), stage: i })); $$('.stage4 button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('.stagenote').innerHTML = needs[i]; };
-if ($('.stage4')) { $('.stage4').innerHTML = STAGES.map(s => `<button>${s}</button>`).join(''); $$('.stage4 button').forEach((b, i) => b.addEventListener('click', () => stage(i))); stage(2); }
+const stage = i => { growth.forEach(f => f({ ...at(32), stage: i })); $$('.stage4 button').forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.classList.toggle('past', k < i); }); $('.gsn').textContent = STAGES[i]; $('.stagenote').innerHTML = needs[i]; };
+if ($('.stage4')) { $('.stage4').innerHTML = STAGES.map(s => `<button aria-label="${s}" title="${s}"><i></i></button>`).join(''); $$('.stage4 button').forEach((b, i) => b.addEventListener('click', () => stage(i))); stage(2); }
 const items = $$('.si'); if (items.length) { const pick = i => { items.forEach((x, k) => { x.classList.toggle('on', k === i); $('button', x).setAttribute('aria-expanded', k === i); }); $$('.sp').forEach((x, k) => x.classList.toggle('on', k === i)); }; items.forEach((x, i) => $('h2 button', x).addEventListener('click', () => { pick(i); if (small()) setTimeout(() => x.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }), 520); }));
   const byHash = () => { const i = items.findIndex(x => '#' + x.id === location.hash); if (i >= 0) pick(i); }; addEventListener('hashchange', byHash); byHash(); }
 const strip = $('#strip'); let stripMark = () => { }; if (strip) { const rows = $$('.row', strip), bs = $$('#tabs button'), put = glide($('#tabs'), bs, $('#tabs .pill')); let on = -1;
