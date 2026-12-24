@@ -32,8 +32,8 @@ const stageDots = (stage, y, x = 292.5) => {let o = ''; for (let i = 0; i < 4; i
 
 // What is ticked off so far that day: nothing yet, the morning routine, or the evening check-in too. It changes every few days, so it can be followed while the days play.
 const ticked = today => [0, 0, 1, 1, 1, 2, 2, 2][(today + 2) % 8];
-// The first day is August 21, 2026, as on the Progress screen
-const date = (today, year) => new Date(Date.UTC(2026, 7, 20 + today)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC', ...(year && { year: 'numeric' }) });
+// The first day is August 20, 2026, as on the Progress screen
+const date = (today, year) => new Date(Date.UTC(2026, 7, 19 + today)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC', ...(year && { year: 'numeric' }) });
 const done = (x, y) => `<circle cx="${x}" cy="${y}" r="22.4" fill="${GREEN}" fill-opacity=".3"/><path d="M${x - 9} ${y + 1}l6 8 12-17" class="ln" stroke="${GREEN}" stroke-width="3.6"/>`;
 const home = {
   frame: id => `<defs><linearGradient id="bal${id}" x1="72" x2="828" gradientUnits="userSpaceOnUse"><stop stop-color="#ff6b5e"/><stop offset="${bar(30)}" stop-color="#f9c13c"/><stop offset="${bar(50)}" stop-color="${TAUPE}"/><stop offset="${bar(65)}" stop-color="${GREEN}"/></linearGradient></defs>
