@@ -69,15 +69,14 @@ window.Site = ({ pages = {}, swap, titles = {} }) => {
   };
   addEventListener('hashchange', () => go());
   // Pressing a link to the page you are on still takes you to its top
-  document.addEventListener('click', e => { if (window.REAL && now === 'download' && e.target.closest('a[data-store]')) { e.preventDefault(); return note(SOON); } const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); if (a.closest('[data-page=download]') && a.hasAttribute('data-store')) note(SOON); else go(); } });
+  document.addEventListener('click', e => { const get = e.target.closest('a[data-store]'); if (get && (now === 'download' || !get.classList.contains('get'))) { e.preventDefault(); return notifyMe('iphone'); } const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); go(); } });
   $('.burger')?.addEventListener('click', e => { const on = document.body.classList.toggle('menu'); e.currentTarget.setAttribute('aria-expanded', on); if (on && !calm) animate('.links a', { opacity: [0, 1], y: [24, 0] }, { duration: .6, delay: stagger(.05), ease: EASE }); });
   addEventListener('keydown', e => { if (e.key === 'Escape') { document.body.classList.remove('menu'); $('.burger')?.setAttribute('aria-expanded', 'false'); } });
-  $$('[data-tell]').forEach(a => { a.setAttribute('role', 'button'); a.addEventListener('click', e => { e.preventDefault(); notifyMe(); }); a.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); notifyMe(); } }); });
+  $$('[data-tell]').forEach(a => { a.setAttribute('role', 'button'); a.addEventListener('click', e => { e.preventDefault(); notifyMe('android'); }); a.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); notifyMe('android'); } }); });
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); note('Email address copied'); } catch { note(b.dataset.copy); } }));
   if (!calm) press('.store, .btn', b => { animate(b, { scale: .97 }, { duration: .12 }); return () => animate(b, { scale: 1 }, { type: 'spring', stiffness: 420, damping: 22 }); });
   go(true);
 };
-const SOON = 'emerge isn\'t on the App Store yet.';
 let noteTimer;
 window.note = t => { let n = $('.note'); if (!n) { n = document.createElement('div'); n.className = 'note'; n.setAttribute('role', 'status'); document.body.append(n); } n.textContent = t; n.classList.add('on'); clearTimeout(noteTimer); noteTimer = setTimeout(() => n.classList.remove('on'), 3200); };
 
@@ -99,21 +98,26 @@ window.Digits = (el, places = 2) => {
 };
 /* One moving marker behind the chosen option, after React Bits "Pill Nav" and "Glide Select" */
 window.glide = (box, items, pill) => { let at = null; const put = (el, soft = true) => { if (!el) return; at = el; const o = { x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight }; Motion.animate(pill, o, soft && !calm ? { type: 'spring', stiffness: 420, damping: 36 } : { duration: 0 }); }; new ResizeObserver(() => put(at, false)).observe(box); return put; };
-/* "Notify me": one address, saved in emerge's own database (table android_waitlist, write-only from here).
+/* "Notify me": one address, saved in emerge's own database (tables iphone_waitlist and android_waitlist, write-only from here).
+   Until the launch the App Store buttons open it too. At launch: give them the App Store link and remove 'iphone' here.
    myemerge.app uses the real list; every other address uses the test database. */
 const LISTS = {
   test: ['https://nhankwzaxjfgkgeaxdkq.supabase.co', 'sb_publishable_yao5NfZwRWQeGJDBm8FE7w__FHa-Vp9'],
   live: ['https://jhhknquwwjhtcmkrocfi.supabase.co', 'sb_publishable_Rf1e7PVLVOpr46ST4QkE3w_9eL1RHfb']
 };
+const TELL = {
+  iphone: { table: 'iphone_waitlist', title: 'emerge for iPhone', text: "emerge isn't on the App Store yet. Leave your e-mail address and we'll write to you once, when you can download it.", done: "We'll write to you when emerge is on the App Store." },
+  android: { table: 'android_waitlist', title: 'emerge for Android', text: "Leave your e-mail address and we'll write to you once, when emerge is on Google Play.", done: "We'll write to you when emerge is on Google Play." }
+};
 let tellBox = null;
-function notifyMe() {
+function notifyMe(kind) {
   if (!tellBox) {
     tellBox = document.createElement('dialog'); tellBox.className = 'tellbox'; tellBox.setAttribute('aria-labelledby', 'tell-h');
     tellBox.innerHTML = `<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<form novalidate><h2 id="tell-h">emerge for Android</h2><p>Leave your e-mail address and we'll write to you once, when emerge is on Google Play.</p>
-<label for="tell-e">E-mail address</label><div class="f"><input id="tell-e" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="tell-m tell-s"><button>Notify me</button></div>
+<form novalidate><h2 id="tell-h"></h2><p id="tell-p"></p>
+<label for="tell-e">E-mail address</label><div class="f"><input id="tell-e" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="tell-p tell-m tell-s"><button>Notify me</button></div>
 <p class="m" id="tell-m" role="alert"></p><p class="s" id="tell-s">We save only your address and the date, and delete them after that e-mail. To be removed sooner, write to <a href="mailto:support@myemerge.app">support@myemerge.app</a>. <a href="${window.REAL ? '/privacy' : 'https://myemerge.app/privacy'}">Privacy Policy</a></p></form>
-<div class="ok" tabindex="-1" hidden><h2>You're on the list</h2><p>We'll write to you when emerge is on Google Play.</p><button type="button" class="done">Close</button></div>`;
+<div class="ok" tabindex="-1" hidden><h2>You're on the list</h2><p id="tell-d"></p><button type="button" class="done">Close</button></div>`;
     document.body.append(tellBox);
     const form = $('form', tellBox), input = $('input', tellBox), send = $('.f button', tellBox), msg = $('.m', tellBox), ok = $('.ok', tellBox);
     const say = t => { msg.textContent = t; input.toggleAttribute('aria-invalid', false); };
@@ -128,14 +132,14 @@ function notifyMe() {
       const list = LISTS[/(^|\.)myemerge\.app$/.test(location.hostname) ? 'live' : 'test'], sorry = "That didn't work, so your address wasn't saved. Try again in a while, or write to support@myemerge.app.";
       say(''); send.disabled = true; send.textContent = 'Saving';
       try {
-        const r = await fetch(list[0] + '/rest/v1/android_waitlist', { method: 'POST', headers: { apikey: list[1], 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ email }), referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(12000) });
+        const r = await fetch(list[0] + '/rest/v1/' + TELL[tellBox.kind].table, { method: 'POST', headers: { apikey: list[1], 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ email }), referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(12000) });
         if (!r.ok) throw 0;
         form.hidden = true; ok.hidden = false; ok.focus();
       } catch { say(sorry); }
       send.disabled = false; send.textContent = 'Notify me';
     });
   }
-  if (!tellBox.open) { tellBox.fresh(); tellBox.showModal(); $('input', tellBox).focus(); }
+  if (!tellBox.open) { const t = TELL[tellBox.kind = kind]; $('#tell-h', tellBox).textContent = t.title; $('#tell-p', tellBox).textContent = t.text; $('#tell-d', tellBox).textContent = t.done; tellBox.fresh(); tellBox.showModal(); $('input', tellBox).focus(); }
 }
 // Success stories: the cards bounce in, and the one you point at straightens while the others move aside
 (() => {
