@@ -6,7 +6,7 @@ onRoll('*', () => { document.body.style.setProperty('--navbg', ramp(scrollY, 10,
   $('#rays').style.opacity = ramp(innerHeight * 1.1 - scrollY * 1.3, 0, innerHeight * .8).toFixed(3); });
 
 // Every live phone. The made-up person had a relapse on day 15 and is on day 48, as in the app's own screens.
-const growth = $$('#f-growth [data-live=home]').map(Live), runs = $$('.duo [data-live]').map(Live), others = $$('[data-live]:empty').map(Live), at = d => journey(d + 16, [15]);
+const growth = $$('#f-growth [data-live=home]').map(Live), runs = $$('.duo [data-live]').map(Live), others = $$('[data-live]').filter(p => !$('.view', p)).map(Live), at = d => journey(d + 16, [15]);
 others.forEach(f => f(at(32)));
 
 // Ninety days in the app: a new user's first 90 days with one relapse, on day 19. Every number follows from the app's rules.
@@ -102,13 +102,15 @@ const strip = $('#strip'); let stripMark = () => { }; if (strip) { const rows = 
 
 const links = $$('.links a'), nav = glide($('.links'), links, $('.links .pill'));
 const mark = () => { const l = links.find(a => a.hasAttribute('aria-current')); $('.links .pill').style.opacity = l ? 1 : 0; l && nav(l); };
+// The phones are in the page from the start. When they are already showing they stay put, or they would vanish and fade in again.
+const showing = el => { const i = $('img', el); return i?.complete && i.naturalWidth > 0 && performance.getEntriesByType('paint').length > 0; };
 const fan = $$('.fan .ph'), enter = n => { light(rest[n] ?? .1); requestAnimationFrame(() => { mark(); n === 'home' && segMark(); n === 'features' && stripMark(); }); };
 // On a phone the three phones of version 3 are swiped, starting with Home
 const centre = () => { const r = $('.row3'); if (r) r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2; };
 Site({ titles: { ...Object.fromEntries($$('[data-title]').map(p => [p.dataset.page, p.dataset.title])), about: 'About Us', features: 'Features', blog: 'Blog', support: 'Support', download: 'Download' },
   pages: {
-    home: () => { enter('home'); centre(); if (calm) return; const c = $$('.hero .trio3, .hero .row3 .pw'); c.forEach((e, i) => animate(e, { opacity: [0, 1], y: [60, 0] }, { duration: 1.2, delay: .1 + i * .09, ease: EASE }).then(() => e.style.transform = '')); },
-    download: () => { if (!calm) { animate(fan[1], { opacity: [0, 1], y: [70, 0] }, { duration: 1.1, ease: EASE }); [0, 2].forEach(i => { animate(fan[i], { opacity: [0, 1], transform: ['translateX(0%) scale(.8) rotate(0deg)', small() ? `translateX(${i ? 46 : -46}%) scale(.82) rotate(${i ? 5 : -5}deg)` : `translateX(${i ? 62 : -62}%) scale(.84) rotate(${i ? 5 : -5}deg)`] }, { duration: 1.2, delay: .2, ease: EASE }).then(() => fan[i].style.transform = ''); }); } }
+    home: () => { enter('home'); centre(); if (calm) return; const c = $$('.hero .trio3, .hero .row3 .pw'); c.forEach((e, i) => showing(e) || animate(e, { opacity: [0, 1], y: [60, 0] }, { duration: 1.2, delay: .1 + i * .09, ease: EASE }).then(() => e.style.transform = '')); },
+    download: () => { if (!calm && !showing(fan[1])) { animate(fan[1], { opacity: [0, 1], y: [70, 0] }, { duration: 1.1, ease: EASE }); [0, 2].forEach(i => { animate(fan[i], { opacity: [0, 1], transform: ['translateX(0%) scale(.8) rotate(0deg)', small() ? `translateX(${i ? 46 : -46}%) scale(.82) rotate(${i ? 5 : -5}deg)` : `translateX(${i ? 62 : -62}%) scale(.84) rotate(${i ? 5 : -5}deg)`] }, { duration: 1.2, delay: .2, ease: EASE }).then(() => fan[i].style.transform = ''); }); } }
   },
   // Between pages the light dips and comes back
   swap: async (open, name) => { const m = $('[data-page]:not([hidden])'); await animate([m, $('.end')], { opacity: 0 }, { duration: .22 }); const n = open(); m.style.opacity = ''; enter(name); await animate([n, $('.end')], { opacity: [0, 1] }, { duration: .5 }); n.style.opacity = ''; }
