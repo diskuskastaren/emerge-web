@@ -257,7 +257,7 @@ main[data-page=download]:not([hidden]){display:flex;flex-direction:column}.dl.mi
 @media(max-width:1140px){.run .mst button:nth-child(2){display:none}}
 @media(max-width:600px){.run .mst button:nth-child(4){display:none}.sums{gap:20px}.sums dt{font-size:12.5px}.event,.event.now{min-height:138px}.run .mk{width:20px;height:20px}}
 
-/* Features: thirteen parts in four groups. A wide card has room for two phones. */
+/* Features: twelve parts in four groups. A wide card has room for two phones. */
 .jump{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px;font-size:15px}.jump a{color:#e6e7e8;text-decoration:underline;text-decoration-color:rgba(242,215,176,.55);text-underline-offset:6px;transition:color .2s,text-decoration-color .2s}.jump a:hover{color:#fff;text-decoration-color:#f2d7b0}
 .grp{padding-block:26px 34px;scroll-margin-top:64px}.grp>h2{margin-bottom:20px}.tiles{padding-bottom:0}
 .tile,.tile.full{height:auto!important;min-height:392px}.tile .t{padding-bottom:26px}.tile .tp{height:0;min-height:100%;overflow:visible}
