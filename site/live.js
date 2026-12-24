@@ -111,8 +111,9 @@ const insights = curve({ num: 933, bar: 992, zone: 1146, size: 38, top: 1199, pe
 const kinds = { home: [['home-live', home]], progress: [['progress-live', progress], ['insights-live', insights]], balance: [['balance-live', balance]], emergers: [['emergers'], ['groups']], log: [['activities'], ['events']] }, t0 = Date.now(); let ids = 0;
 // Turns <div class="ph" data-live="home"> into a phone and returns a function that shows a state in it
 window.Live = ph => {
-  const views = kinds[ph.dataset.live], draws = [];
+  const views = kinds[ph.dataset.live], draws = [], first = $('img', ph); // the page already holds the first screen, so it is kept and not loaded again
   ph.innerHTML = `<div class="ph-s">${views.map(([src, kind], i) => `<div class="view">${shot(src, i ? '' : ph.dataset.alt || '')}${kind ? `<svg class="lv" viewBox="0 0 900 1957" aria-hidden="true">${kind.frame(++ids)}</svg>` : ''}</div>`).join('')}${views.length > 1 ? '<i class="flip"></i><i class="flip"></i>' : ''}</div>`;
+  if (first) $('img', ph).replaceWith(first);
   $$('.view', ph).forEach((v, i) => { if (!views[i][1]) return; const k = {}; $$('[data-k]', v).forEach(e => k[e.dataset.k] = e); draws.push(s => views[i][1].draw(k, s));
     if (k.clock) { const tick = () => { const s = 78412 + Math.floor((Date.now() - t0) / 1000), p = n => String(n).padStart(2, '0'); k.clock.textContent = `${Math.floor(s / 3600) % 24}h ${p(Math.floor(s / 60) % 60)}m ${p(s % 60)}s`; }; tick(); if (!calm) setInterval(() => document.hidden || !ph.offsetParent || tick(), 1000); } });
   $$('.flip', ph).forEach((f, i) => f.addEventListener('click', () => ph.dispatchEvent(new CustomEvent('flip', { detail: i, bubbles: true })))); ph.addEventListener('flip', e => ph.classList.toggle('two', e.detail === 1));

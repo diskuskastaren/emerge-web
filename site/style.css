@@ -279,3 +279,4 @@ main[data-page=download]:not([hidden]){display:flex;flex-direction:column}.dl.mi
 .tile{overflow:clip}@media(max-width:900px){.tile .tp,.tile.full .tp{overflow:clip}}
 /* Under the App Store button that closes Home */
 @media(min-width:901px){.stc{display:grid;grid-template-columns:max-content max-content}.stc .more{grid-column:1/-1;justify-self:center}}.stc .more{margin-top:4px}
+.tile .small a{text-decoration:underline;text-underline-offset:2px}
