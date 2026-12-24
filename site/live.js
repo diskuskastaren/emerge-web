@@ -108,11 +108,13 @@ const curve = o => ({
 });
 const insights = curve({ num: 933, bar: 992, zone: 1146, size: 38, top: 1199, per: 2.26 }), balance = curve({ num: 574, bar: 632, zone: 576, size: 56, top: 737, per: 3.6, sum: 1288 });
 // The screens each phone holds. Progress and Emergers have two views, and you switch between them on the phone as in the app.
+// Two unread messages in Emergers. The app shows the badge on its tab wherever the tab bar is, and the screenshot of Emergers has it already.
+const UNREAD = '<g><circle cx="630.5" cy="1805.5" r="21.5" fill="#ff625b"/><text x="630.5" y="1814.5" font-size="26" text-anchor="middle" fill="#2a0f0d">2</text></g>', badged = ['home-live', 'progress-live', 'insights-live'];
 const kinds = { home: [['home-live', home]], progress: [['progress-live', progress], ['insights-live', insights]], balance: [['balance-live', balance]], emergers: [['emergers'], ['groups']], log: [['activities'], ['events']] }, t0 = Date.now(); let ids = 0;
 // Turns <div class="ph" data-live="home"> into a phone and returns a function that shows a state in it
 window.Live = ph => {
   const views = kinds[ph.dataset.live], draws = [], first = $('img', ph); // the page already holds the first screen, so it is kept and not loaded again
-  ph.innerHTML = `<div class="ph-s">${views.map(([src, kind], i) => `<div class="view">${shot(src, i ? '' : ph.dataset.alt || '')}${kind ? `<svg class="lv" viewBox="0 0 900 1957" aria-hidden="true">${kind.frame(++ids)}</svg>` : ''}</div>`).join('')}${views.length > 1 ? '<i class="flip"></i><i class="flip"></i>' : ''}</div>`;
+  ph.innerHTML = `<div class="ph-s">${views.map(([src, kind], i) => `<div class="view">${shot(src, i ? '' : ph.dataset.alt || '')}${kind ? `<svg class="lv" viewBox="0 0 900 1957" aria-hidden="true">${kind.frame(++ids)}${badged.includes(src) ? UNREAD : ''}</svg>` : ''}</div>`).join('')}${views.length > 1 ? '<i class="flip"></i><i class="flip"></i>' : ''}</div>`;
   if (first) $('img', ph).replaceWith(first);
   $$('.view', ph).forEach((v, i) => { if (!views[i][1]) return; const k = {}; $$('[data-k]', v).forEach(e => k[e.dataset.k] = e); draws.push(s => views[i][1].draw(k, s));
     if (k.clock) { const tick = () => { const s = 78412 + Math.floor((Date.now() - t0) / 1000), p = n => String(n).padStart(2, '0'); k.clock.textContent = `${Math.floor(s / 3600) % 24}h ${p(Math.floor(s / 60) % 60)}m ${p(s % 60)}s`; }; tick(); if (!calm) setInterval(() => document.hidden || !ph.offsetParent || tick(), 1000); } });
