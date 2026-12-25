@@ -83,7 +83,7 @@ footer{border-top:1px solid var(--line);padding:44px var(--pad) 40px;background:
 @media(max-width:1140px){.h1v{grid-template-columns:minmax(0,1fr);justify-items:center;gap:24px}.h1v .hl{justify-items:center;text-align:center}.h1v .hm{max-width:600px}.h1v .panel{justify-self:center;max-width:600px}.trio3{--c:min(258px,40vw)}.pnote{min-height:3em}.tiles{grid-template-columns:minmax(0,1fr)}.cal{grid-template-columns:1fr auto}.cs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px}.cs .ms{grid-column:1/-1}.h2v{grid-template-columns:1fr 1.4fr;gap:20px}.h2v .trio3{--c:min(236px,23vw)}}
 @media(max-width:900px){
  nav{grid-template-columns:1fr auto auto;gap:12px;padding-block:12px}.links{order:9;display:none}.burger{display:grid;gap:7px;width:44px;height:44px;place-content:center}.burger i{width:21px;height:2px;background:currentColor;transition:.3s}.menu .burger i:first-child{transform:translateY(4.5px) rotate(45deg)}.menu .burger i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
- .menu .links{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--bg);z-index:-1;padding:100px var(--pad);gap:4px}.menu .links a{font-size:23px;letter-spacing:-.015em;padding:9px 0;color:var(--ink)}.links .pill{display:none}.menu{overflow:hidden}
+ .menu .links{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--bg);z-index:-1;padding:100px var(--pad);gap:4px}.menu .links a{font-size:23px;letter-spacing:-.015em;padding:9px 0;color:var(--ink)}.menu{overflow:hidden}
  .hero{padding-top:88px}.hero h1{max-width:9.5em}.hl{justify-items:center;text-align:center;gap:14px}.hero .lead{font-size:15.5px}
  .h2v,.run,.essay,.creed ol,.dl,.keep dl,.cards,.sw,.cal{grid-template-columns:minmax(0,1fr)}.h2v .acts{justify-content:center}.trio3,.h2v .trio3{--c:min(224px,54vw)}.h2v .trio3 .p-l,.trio3 .p-l{transform:translateX(-50%) scale(.82) rotate(-5deg)}.h2v .trio3 .p-r,.trio3 .p-r{transform:translateX(50%) scale(.82) rotate(5deg)}.h2v .trio3{width:calc(var(--c)*1.82)}.trio3{width:calc(var(--c)*1.82)}
  .caps{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -106,7 +106,7 @@ footer{border-top:1px solid var(--line);padding:44px var(--pad) 40px;background:
 .h3v h1{max-width:8.4em}.h3v .lead{color:#e1e3e5}
 
 /* Version 2: the menu on its own surface, so it reads against the light */
-.v2 .links{background:rgba(13,14,15,.78);box-shadow:inset 0 0 0 1px rgba(237,239,240,.16),0 8px 30px -10px #000a;border-radius:99px;padding:4px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.v2 .links a{color:#fbfcfc;font-size:15px;padding:8px 17px}.v2 .links a[aria-current]{color:#fff}.v2 .links .pill{background:rgba(237,239,240,.2)}
+.v2 .links{background:rgba(13,14,15,.78);box-shadow:inset 0 0 0 1px rgba(237,239,240,.16),0 8px 30px -10px #000a;border-radius:99px;padding:4px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.v2 .links a{color:#fbfcfc;font-size:15px;padding:8px 17px}.v2 .links a[aria-current]{color:#fff}
 /* Two views in one phone */
 .view{position:absolute;inset:0}.view:nth-child(2){opacity:0;transition:opacity .35s}.two .view:nth-child(2){opacity:1}.view img:nth-child(n){opacity:1}
 .flip{position:absolute;top:18.5%;height:9.5%;left:4%;width:46%;cursor:pointer;z-index:2}.flip+.flip{left:50%}.p-l .flip,.p-r .flip{display:none}
@@ -179,6 +179,9 @@ footer{border-top:1px solid var(--line);padding:44px var(--pad) 40px;background:
 @media(max-width:900px){.h2v .acts{grid-template-columns:min(100%,272px)}.next{margin-top:22px}}
 /* On the real site each page has its own address. The browser fades between them. */
 @view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* The marker in the menu is there from the first moment. Between pages it glides from the old item to the new one. */
+@media(min-width:901px){.links a[aria-current]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:99px;background:rgba(237,239,240,.2);view-transition-name:menu-marker}}
+::view-transition-group(menu-marker){animation-duration:.38s;animation-timing-function:cubic-bezier(.22,1,.36,1)}::view-transition-old(menu-marker),::view-transition-new(menu-marker){height:100%}
 /* The text and the phones on Home sit together in the middle, with the text level with the phones */
 @media(min-width:901px){.h2v{grid-template-columns:max-content minmax(0,640px);justify-content:center;align-items:start;align-content:start;gap:clamp(24px,5vw,84px)}.h2v .hl{height:calc(var(--c)*2.1);align-content:center}.h2v .hl .lead{max-width:22em}}
 @media(min-width:901px) and (max-width:1140px){.h2v .hl .lead{max-width:19em}}

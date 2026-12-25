@@ -18,10 +18,10 @@
 sup{font-size:.66em;line-height:0;margin-left:.15em}sup a{color:#f2d7b0;padding:.3em .15em}sup a:hover{text-decoration:underline}
 .qa div{border-top:1px solid var(--line);padding:16px 0 18px}.qa dt{color:var(--ink);font-size:17.5px}.qa dd{font-size:16.5px}
 .src{font-size:15px;line-height:1.5;overflow-wrap:anywhere}.src a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.src li{scroll-margin-top:90px}.src li:target{color:var(--ink)}.fine{font-size:15px;color:var(--dim)!important}
-.blog .links a[aria-current]{background:rgba(237,239,240,.2);border-radius:99px}.blog .links .pill{display:none}
+
 @media(max-width:1180px){.art{grid-template-columns:180px minmax(0,680px);grid-template-areas:". head" "toc body";justify-content:start}.side{display:none}}
 @media(max-width:900px){.art{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "toc" "body";padding-top:96px}.ah{padding-bottom:24px}.art .toc{position:static;max-height:none;margin-bottom:26px;border-block:1px solid var(--line);padding:13px 0}.toc summary{padding:0}.toc summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:45deg;margin:-4px 5px 0 0}.toc details[open] ol{margin-top:12px}.toc a{padding-block:8px;font-size:15.5px}.prose{font-size:17px}.prose>h2{margin-top:42px}
- .posts{grid-template-columns:minmax(0,1fr)}.blog .links a[aria-current]{background:none}
+ .posts{grid-template-columns:minmax(0,1fr)}
  .tw table{min-width:0;font-size:15px}.tw thead{display:none}.tw tr{display:block;padding:12px 16px;border-top:1px solid var(--line)}.tw tr:first-child{border:0}.tw tbody th,.tw td{display:block;border:0;padding:2px 0}.tw td:last-child{color:var(--dim)}}
 @media(max-width:900px){.tw [data-h]::before{content:attr(data-h) ": ";color:var(--ink);font-weight:500}}
 /* The real blog pages have no moving light, so the list gets the same still glow as a post */
