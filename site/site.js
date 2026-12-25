@@ -102,6 +102,17 @@ const strip = $('#strip'); let stripMark = () => { }; if (strip) { const rows = 
 
 // The phones are in the page from the start. When they are already showing they stay put, or they would vanish and fade in again.
 const showing = el => { const i = $('img', el); return i?.complete && i.naturalWidth > 0 && performance.getEntriesByType('paint').length > 0; };
+// On a phone Features is a list where one row is open at a time. The row you press stays where it is when another one closes.
+const rows = $$('.tile'), openRow = (t, soft = true) => {
+  const lists = $$('.tiles'), was = rows.find(r => r.classList.contains('on')), y = t.getBoundingClientRect().top;
+  const set = (r, on) => { r.classList.toggle('on', on); $('.rw-h button', r).setAttribute('aria-expanded', on); }, still = f => { lists.forEach(l => l.classList.add('now')); f(); t.offsetHeight; lists.forEach(l => l.classList.remove('now')); };
+  if (was && was !== t) still(() => { set(was, false); scrollBy({ top: t.getBoundingClientRect().top - y, behavior: 'instant' }); });
+  soft ? set(t, was !== t) : still(() => set(t, true));
+};
+rows.forEach(t => $('.rw-h button', t).addEventListener('click', () => openRow(t)));
+// A link to one feature, from Home or the blog, opens its row
+const fromLink = () => { const t = rows.find(r => '#' + r.id === location.hash); if (t && !t.classList.contains('on')) openRow(t, false); };
+addEventListener('hashchange', fromLink); fromLink();
 const fan = $$('.fan .ph'), enter = n => { light(rest[n] ?? .1); requestAnimationFrame(() => { n === 'home' && segMark(); n === 'features' && stripMark(); }); };
 // On a phone the three phones of version 3 are swiped, starting with Home
 const centre = () => { const r = $('.row3'); if (r) r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2; };
