@@ -7,6 +7,7 @@ The website for emerge, served at myemerge.app. Plain HTML, CSS and JavaScript, 
 - `site/` holds the styles, scripts and images. `site/live.js` draws the moving numbers on top of the app screens, and `site/facts.js` holds the questions and answers. The first screen of every phone and the download links are also written in the HTML, so they load early and can be read without JavaScript. Change them there too when a screen changes.
 - `site/img/s/` holds the app screenshots, 900 x 1956 WebP. Put in uncorrected screenshots: `site/style.css` lifts the colours (`.ph-s{filter:...}`), and that rule stays when the images are updated. Every screen shown on the site, in the blog too, must be one that `tools/web-screens/publish.py` in the app repository keeps up to date, so add a new screen there first.
 - `favicon.ico`, `apple-touch-icon.png` and `site/img/icon-192.png` are made from `site/img/icon.webp`. Make them again if the icon changes.
+- Every page ends its head with the two scripts for Vercel Web Analytics. The first one cuts the address of the page and of the website the visitor came from, so nothing after `?` or `#` is sent. Copy both to new pages, once each. The Privacy Policy says what is recorded, so change it there first if you add events or more data.
 - `tools/launch.py` is run once, when emerge is on the App Store. See below.
 - `terms/index.html` uses `home.css` and `assets/`.
 - `privacy/index.html` is generated from the app's string catalog and is never edited by hand:
