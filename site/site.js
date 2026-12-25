@@ -100,11 +100,9 @@ const strip = $('#strip'); let stripMark = () => { }; if (strip) { const rows = 
   strip.addEventListener('scroll', see, { passive: true }); bs.forEach((b, i) => b.addEventListener('click', () => go(i))); $('#prev').onclick = () => go(on - 1); $('#next').onclick = () => go(on + 1); rows.forEach((r, i) => r.addEventListener('click', () => i !== on && go(i)));
   strip.addEventListener('keydown', e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by && e.target === strip) { e.preventDefault(); go(on + by); } }); stripMark = () => { on = -1; see(); }; }
 
-const links = $$('.links a'), nav = glide($('.links'), links, $('.links .pill'));
-const mark = () => { const l = links.find(a => a.hasAttribute('aria-current')); $('.links .pill').style.opacity = l ? 1 : 0; l && nav(l); };
 // The phones are in the page from the start. When they are already showing they stay put, or they would vanish and fade in again.
 const showing = el => { const i = $('img', el); return i?.complete && i.naturalWidth > 0 && performance.getEntriesByType('paint').length > 0; };
-const fan = $$('.fan .ph'), enter = n => { light(rest[n] ?? .1); requestAnimationFrame(() => { mark(); n === 'home' && segMark(); n === 'features' && stripMark(); }); };
+const fan = $$('.fan .ph'), enter = n => { light(rest[n] ?? .1); requestAnimationFrame(() => { n === 'home' && segMark(); n === 'features' && stripMark(); }); };
 // On a phone the three phones of version 3 are swiped, starting with Home
 const centre = () => { const r = $('.row3'); if (r) r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2; };
 Site({ titles: { ...Object.fromEntries($$('[data-title]').map(p => [p.dataset.page, p.dataset.title])), about: 'About Us', features: 'Features', blog: 'Blog', support: 'Support', download: 'Download' },
@@ -115,5 +113,5 @@ Site({ titles: { ...Object.fromEntries($$('[data-title]').map(p => [p.dataset.pa
   // Between pages the light dips and comes back
   swap: async (open, name) => { const m = $('[data-page]:not([hidden])'); await animate([m, $('.end')], { opacity: 0 }, { duration: .22 }); const n = open(); m.style.opacity = ''; enter(name); await animate([n, $('.end')], { opacity: [0, 1] }, { duration: .5 }); n.style.opacity = ''; }
 });
-light(rest[document.body.dataset.now] ?? .1); document.fonts?.ready.then(() => { mark(); segMark(); stripMark(); });
+light(rest[document.body.dataset.now] ?? .1); document.fonts?.ready.then(() => { segMark(); stripMark(); });
 }
