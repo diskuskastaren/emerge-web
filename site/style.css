@@ -306,3 +306,22 @@ main[data-page=download]:not([hidden]){display:flex;flex-direction:column}.dl.mi
 [data-tell]{position:relative}:is([data-tell],.rm)::after{content:"";position:absolute;inset:-13px -10px}
 }
 @media(max-width:359px){.v2 .run .sums{gap:9px}.v2 .run .sums dt{font-size:10.5px}.v2 .run .big b{font-size:32px}.v2 .run .big span:first-child{font-size:13px}}
+/* Features on a phone: a list of rows. A press opens one with its text and phone, and closes the one that was open */
+.rw-h{display:none}.rw-o,.rw-w{display:contents}
+@media(max-width:600px) and (scripting:enabled){
+ .top .jump{display:none}.grp{padding-block:14px 16px;scroll-margin-top:74px}.grp>h2{margin-bottom:12px;font-size:20px}.tiles{gap:10px;overflow-anchor:none}
+ .tile,.tile.full{display:block;padding:0;border-radius:20px;scroll-margin-top:76px}
+ .rw-h{display:block}.tile .t h3{display:none}
+ .rw-h button{display:grid;grid-template-columns:44px minmax(0,1fr) 30px;gap:14px;align-items:center;width:100%;min-height:84px;padding:14px 14px 14px 16px;text-align:left;color:var(--ink)}
+ .rw-h svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+ .rw-i{width:44px;height:44px;padding:11px;border-radius:50%;background:rgba(237,239,240,.1);stroke-width:1.7;transition:background .3s,color .3s}
+ .rw-c{width:30px;height:30px;padding:7px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(237,239,240,.24);stroke-width:2.2;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+ .rw-n b{display:block;font-size:17px;font-weight:600;letter-spacing:-.012em;line-height:1.3}
+ .rw-s{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1),opacity .25s}.rw-s>span{min-height:0;overflow:hidden;font-size:14.5px;line-height:1.38;color:var(--dim)}
+ .rw-o{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1),visibility 0s .4s}.rw-w{display:block;min-height:0;overflow:hidden}
+ .tile .t,.tile.full .t{padding:2px 18px 20px}.tile .t .say,.tile.full .t .say{font-size:16px}
+ .tile.on .rw-i{background:#f7f3e3;color:#101112}.tile.on .rw-c{transform:rotate(90deg)}.tile.on .rw-s{grid-template-rows:0fr;opacity:0}
+ .tile.on .rw-o{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+ .tiles.now *{transition:none!important}
+}
+@media(prefers-reduced-motion:reduce){.rw-o,.rw-s,.rw-c,.rw-i{transition:none!important}}
