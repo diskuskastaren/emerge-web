@@ -181,7 +181,7 @@ footer{border-top:1px solid var(--line);padding:44px var(--pad) 40px;background:
 @view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 /* The marker in the menu is there from the first moment. Between pages it glides from the old item to the new one. */
 @media(min-width:901px){.links a[aria-current]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:99px;background:rgba(237,239,240,.2);view-transition-name:menu-marker}}
-::view-transition-group(menu-marker){animation-duration:.38s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-group(menu-marker){animation-duration:.38s;animation-timing-function:cubic-bezier(.22,1,.36,1)}::view-transition-old(menu-marker),::view-transition-new(menu-marker){height:100%}
 /* The text and the phones on Home sit together in the middle, with the text level with the phones */
 @media(min-width:901px){.h2v{grid-template-columns:max-content minmax(0,640px);justify-content:center;align-items:start;align-content:start;gap:clamp(24px,5vw,84px)}.h2v .hl{height:calc(var(--c)*2.1);align-content:center}.h2v .hl .lead{max-width:22em}}
 @media(min-width:901px) and (max-width:1140px){.h2v .hl .lead{max-width:19em}}
