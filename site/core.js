@@ -24,12 +24,14 @@ window.splitWords = el => {
   [...el.childNodes].forEach(walk); return $$('.wd>span', el);
 };
 
+// The App Store link. Empty until the launch, when tools/launch.py fills it in.
+const STORE = '';
 const scrollers = [];
 window.onRoll = (page, fn) => scrollers.push([page, fn]); // runs fn while that page is showing and the window scrolls
 window.Site = ({ pages = {}, swap, titles = {} }) => {
   const { animate, inView, stagger, press } = Motion, seen = new Set(), names = $$('[data-page]').map(p => p.dataset.page);
   let now = null;
-  $$('[data-store]').forEach(a => { a.href = window.REAL ? '/download' : '#download'; a.classList.add('store'); a.innerHTML = `${APPLE}<span>${a.dataset.store || 'Download on the App Store'}</span>`; });
+  $$('[data-store]').forEach(a => { a.href = STORE && (names.includes('download') || !a.matches('.get')) ? STORE : window.REAL ? '/download' : '#download'; a.classList.add('store'); a.innerHTML = `${APPLE}<span>${a.dataset.store || 'Download on the App Store'}</span>`; });
   fillPhones();
   $$('[data-faq]').forEach(box => {
     $$('details', box).forEach(d => { const s = $('summary', d), b = $('.an', d); s.addEventListener('click', e => { if (calm) return; e.preventDefault(); const open = !d.classList.contains('open'); d.classList.toggle('open', open); if (open) { d.open = true; animate(b, { height: [0, b.scrollHeight], opacity: [0, 1] }, { duration: .45, ease: EASE }).then(() => b.style.height = ''); } else animate(b, { height: [b.offsetHeight, 0], opacity: 0 }, { duration: .32, ease: EASE }).then(() => { d.open = false; b.style.height = ''; }); }); });
@@ -69,7 +71,7 @@ window.Site = ({ pages = {}, swap, titles = {} }) => {
   };
   addEventListener('hashchange', () => go());
   // Pressing a link to the page you are on still takes you to its top
-  document.addEventListener('click', e => { const get = e.target.closest('a[data-store]'); if (get && (now === 'download' || !get.classList.contains('get'))) { e.preventDefault(); return notifyMe('iphone'); } const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); go(); } });
+  document.addEventListener('click', e => { const get = e.target.closest('a[data-store]'); if (get && !STORE && (now === 'download' || !get.classList.contains('get'))) { e.preventDefault(); return notifyMe('iphone'); } const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); go(); } });
   $('.burger')?.addEventListener('click', e => { const on = document.body.classList.toggle('menu'); e.currentTarget.setAttribute('aria-expanded', on); if (on && !calm) animate('.links a', { opacity: [0, 1], y: [24, 0] }, { duration: .6, delay: stagger(.05), ease: EASE }); });
   addEventListener('keydown', e => { if (e.key === 'Escape') { document.body.classList.remove('menu'); $('.burger')?.setAttribute('aria-expanded', 'false'); } });
   $$('[data-tell]').forEach(a => { a.setAttribute('role', 'button'); a.addEventListener('click', e => { e.preventDefault(); notifyMe('android'); }); a.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); notifyMe('android'); } }); });
@@ -99,7 +101,7 @@ window.Digits = (el, places = 2) => {
 /* One moving marker behind the chosen option, after React Bits "Pill Nav" and "Glide Select" */
 window.glide = (box, items, pill) => { let at = null; const put = (el, soft = true) => { if (!el) return; at = el; const o = { x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight }; Motion.animate(pill, o, soft && !calm ? { type: 'spring', stiffness: 420, damping: 36 } : { duration: 0 }); }; new ResizeObserver(() => put(at, false)).observe(box); return put; };
 /* "Notify me": one address, saved in emerge's own database (tables iphone_waitlist and android_waitlist, write-only from here).
-   Until the launch the App Store buttons open it too. At launch: give them the App Store link and remove 'iphone' here.
+   Until STORE has a link the App Store buttons open it too.
    myemerge.app uses the real list; every other address uses the test database. */
 const LISTS = {
   test: ['https://nhankwzaxjfgkgeaxdkq.supabase.co', 'sb_publishable_yao5NfZwRWQeGJDBm8FE7w__FHa-Vp9'],
