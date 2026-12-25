@@ -24,7 +24,7 @@ window.journey = (today, relapses = [], plan = null) => {
 
 const P = (r, deg) => [450 - r * Math.cos(deg * Math.PI / 180), 797 - r * Math.sin(deg * Math.PI / 180)].map(v => v.toFixed(1));
 const SAND = '#dfdcd5', LABEL = '#d2cfc9', TAUPE = '#a1998c', GREEN = '#5edb6a';
-const art = (d, x, y, s, on) => `<image href="/site/img/i/milestone-${d === 1 ? '1-day' : d + '-days'}.webp" x="${x}" y="${y}" width="${s}" height="${s}"${on ? '' : ' class="grey"'}/>`;
+const art = (d, x, y, s, on) => `<image href="/site/img/i/milestone-${d === 1 ? '1-day' : d + '-days'}${on ? '' : '-grey'}.webp" x="${x}" y="${y}" width="${s}" height="${s}"/>`;
 const bar = f => f <= 50 ? f / 150 : 1 / 3 + (f - 50) / 75;
 
 // The four growth stages as dots, as on Home and in Insights
