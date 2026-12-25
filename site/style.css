@@ -280,3 +280,26 @@ main[data-page=download]:not([hidden]){display:flex;flex-direction:column}.dl.mi
 /* Under the App Store button that closes Home */
 @media(min-width:901px){.stc{display:grid;grid-template-columns:max-content max-content}.stc .more{grid-column:1/-1;justify-self:center}}.stc .more{margin-top:4px}
 .tile .small a{text-decoration:underline;text-underline-offset:2px}
+
+/* The switch under the phones on Home looks like the menu in the app */
+.seg{padding:4px;border-radius:99px;background:linear-gradient(rgba(74,74,73,.82),rgba(56,55,54,.82));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px -12px #000b}.seg .pill{background:rgba(24,22,20,.86)}
+.seg button,.seg button[aria-pressed=true]{display:grid;justify-items:center;gap:3px;width:98px;padding:9px 0 8px;font:500 12.5px/1.2 -apple-system,BlinkMacSystemFont,Satoshi,sans-serif;letter-spacing:.01em;color:#fff}
+.seg svg{width:30px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.seg .f{fill:currentColor;stroke:none}.seg .un{font-style:normal;position:absolute;top:4px;left:calc(50% + 12px);width:19px;height:19px;border-radius:50%;background:#ff625b;color:#2a0f0d;font-size:12px;line-height:19px;text-align:center}
+
+/* Phones: the ninety days fit in one view, with the day and the sums on top, then both phones, the text and the slider */
+@media(max-width:600px){
+.v2 .run{grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-items:start;padding-block:44px 40px}.v2 .run :is(.rt,.rail){display:contents}
+.v2 .run :is(h2,.rt>p[data-rise],.big,.sums,.duo,.event,.fine){grid-column:1/-1}.v2 .run h2{grid-row:1}.v2 .run .rt>p[data-rise]{grid-row:2;margin-top:8px}
+.v2 .run :is(.big,.sums){grid-row:3;align-self:end;margin:18px 0 12px}.v2 .run .big{justify-self:start;line-height:1}.v2 .run .big b{font-size:38px;line-height:1}.v2 .run .big span:last-child{display:none}
+.v2 .run .sums{justify-self:end;gap:16px;text-align:right}.v2 .run .sums dd{font-size:19px;line-height:1.1}.v2 .run .sums dt{font-size:11.5px;white-space:nowrap}
+.v2 .run .duo{grid-row:4;height:clamp(196px,calc(100svh - 372px),376px);overflow:hidden;align-items:flex-start;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.v2 .run :is(.event,.event.now){grid-row:5;width:auto;grid-template-columns:minmax(0,1fr) 52px;gap:12px;min-height:112px;margin-top:8px}.v2 .run .event b{font-size:15.5px}.v2 .run .event p{font-size:14px;line-height:1.4;margin-top:2px}.v2 .run .event .when{min-width:0}.v2 .run .event .when svg{width:44px;height:auto}
+.v2 .run .playrow{grid-area:6/1;position:relative;display:block;width:44px;height:44px;margin-top:6px}.v2 .run .play{width:44px;height:44px;padding:0;border-radius:50%;justify-content:center}.v2 .run .play span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.v2 .run .rest{position:absolute;inset:-4px;pointer-events:none}.v2 .run .rest span{display:none}.v2 .run .rest svg{width:52px;height:52px}
+.v2 .run .sl{grid-area:6/2;margin-top:6px}.v2 .run .sl input{height:44px}.v2 .run .mst{grid-area:7/2;height:44px;margin:-6px 11px 0}.v2 .run .mst button:is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(9)){display:none}.v2 .run .fine{grid-row:8;margin-top:10px}
+/* The three cards on Home go sideways */
+.days .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.days .cards::-webkit-scrollbar{display:none}.days .card{flex:0 0 82%;scroll-snap-align:center}
+/* Small links are easier to hit */
+[data-tell]{position:relative}:is([data-tell],.rm)::after{content:"";position:absolute;inset:-13px -10px}
+}
+@media(max-width:359px){.seg button,.seg button[aria-pressed=true]{width:88px}.v2 .run .sums{gap:9px}.v2 .run .sums dt{font-size:10.5px}.v2 .run .big b{font-size:32px}.v2 .run .big span:first-child{font-size:13px}}
